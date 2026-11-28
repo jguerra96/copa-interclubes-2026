@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Copa Interclubes 2026 · Stade Français</title>
+  <meta name="description" content="Cuadros, programa, mapa del club e información para jugadores de la Copa Interclubes 2026, 4 al 7 de diciembre en el Club Stade Français.">
+  <meta name="theme-color" content="#0A1230">
+  <link rel="icon" type="image/png" href="img/escudo.png">
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <img src="img/escudo.png" alt="Escudo Copa Interclubes 2026" width="72" height="103">
+    <div>
+      <div class="eyebrow">Club <b>Stade Français</b> · Tenis</div>
+      <h1>Copa <span class="g">Interclubes</span> <span class="o">2026</span></h1>
+      <div class="fecha">4 <span>—</span> 7 dic · Stade Français</div>
+    </div>
+  </div>
+</header>
+
+<nav class="secc" aria-label="Secciones">
+  <div class="wrap">
+    <a href="#cuadros" data-s="cuadros">Cuadros</a>
+    <a href="#programa" data-s="programa">Programa</a>
+    <a href="#mapa" data-s="mapa">Mapa</a>
+    <a href="#info" data-s="info">Info</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div class="aviso" id="aviso" hidden></div>
+  <div class="act" id="act"></div>
+
+  <section id="cuadros">
+    <h2>Cuadros <small>Eliminación directa</small></h2>
+    <div class="seg" role="tablist">
+      <button id="tVar" class="on" role="tab">Varones</button>
+      <button id="tDam" role="tab">Damas</button>
+    </div>
+    <div class="rondas" id="rondas"></div>
+    <div class="partidos" id="partidos"></div>
+    <div id="campeon"></div>
+    <div class="participantes">
+      <h3 id="pTit">Equipos participantes</h3>
+      <div class="chips" id="chips"></div>
+    </div>
+    <p class="formato" id="formato"></p>
+  </section>
+
+  <section id="programa">
+    <h2>Programa <small>4 días</small></h2>
+    <p class="sub">El orden de juego de cada llave lo publica el árbitro general. Revisa esta página el día anterior.</p>
+    <div class="dias" id="dias"></div>
+    <p class="bloques">Se juega en <b>bloques de 1 h 30</b>. Los tres partidos de una categoría van en la misma cancha: <b>Singles 1 → Dobles → Singles 2</b>. Preséntate en la mesa de control <b>antes del primer singles</b> de tu categoría (en 65+, antes del dobles).</p>
+  </section>
+
+  <section id="mapa">
+    <h2>Mapa <small>Stade Français</small></h2>
+    <p class="sub">Entrada por Sánchez Fontecilla con Presidente Errázuriz. Canchas 1 a 6 al frente, junto al club house; canchas 7 a 12 atrás, bordeando la cancha de rugby.</p>
+    <div class="mapa">
+      <div class="plano" id="plano"><img src="img/mapa.svg" alt="Mapa del club: entrada por Sánchez Fontecilla con Presidente Errázuriz, canchas 1 a 6 junto al club house, camino bordeando la cancha de rugby hasta las canchas 7 a 12, multicancha y estacionamiento de visitas" width="800" height="740"></div>
+    </div>
+    <ul class="leyenda">
+      <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-6.2-6.5-11A6.5 6.5 0 0 1 18.5 10c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span><div><b>Entrada</b>Esquina de Sánchez Fontecilla con Presidente Errázuriz.</div></li>
+      <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="14.5" cy="9.5" rx="5" ry="6" transform="rotate(40 14.5 9.5)"/><path d="M11 13.5 4.5 20"/><path d="M12.2 5.6l6.2 6.2M10.6 8.3l5 5M14.6 4.6l4.8 4.8"/></svg></span><div><b>Canchas 1 a 6</b>Al frente, a la derecha de la entrada. El club house está junto a la cancha 3.</div></li>
+      <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20c0-6 4-6 7-9s3-7 7-7"/><circle cx="5" cy="20" r="1.6"/><path d="M16 3.5l3 .5-.5 3"/></svg></span><div><b>Camino a las canchas 7 a 12</b>Pasa entre el club house y las canchas 1 a 6 y bordea la cancha de rugby hasta el paño de atrás.</div></li>
+      <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 5l9 6.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg></span><div><b>Club house</b>Junto a la cancha 3, con la piscina a su lado.</div></li>
+      <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="9" ry="5.2" transform="rotate(-35 12 12)"/><path d="M9.4 14.6l5.2-5.2M10.2 11.6l2.2 2.2M11.8 10l2.2 2.2"/></svg></span><div><b>Cancha de rugby</b>Al centro, rodeada por la pista.</div></li>
+      <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14" rx="1.5"/><path d="M12 5v14"/><circle cx="12" cy="12" r="2.6"/></svg></span><div><b>Multicancha</b>Junto a las canchas 7 a 12.</div></li>
+      <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16.5v-4l2-5h12l2 5v4"/><path d="M3 12.5h18"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/></svg></span><div><b>Estacionamiento de visitas</b>Al lado de la multicancha.</div></li>
+      <li><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M12 5h7l2 2.5-2 2.5h-7"/><path d="M12 12H5l-2 2.5L5 17h7"/></svg></span><div><b>Servicios del torneo</b>Acreditación, mesa de control, kinesiología y zona de jugadores están señalizados dentro del club.</div></li>
+    </ul>
+    <p class="ref">Mapa ilustrado, no está a escala.</p>
+  </section>
+
+  <section id="info">
+    <h2>Info <small>Para jugadores y barras</small></h2>
+    <div class="info">
+      <div class="card">
+        <h3>Hidratación</h3>
+        <p>Agua fría en cada una de las 12 canchas, en la zona de jugadores y en kinesiología. Trae tu botella reutilizable y recárgala en los dispensadores. En diciembre en Santiago se pasan los 30 °C.</p>
+      </div>
+      <div class="card">
+        <h3>Kinesiología</h3>
+        <p>Un kinesiólogo fijo en el box y otro móvil en canchas. Si te lesionas en un partido, pide al juez que lo llame por radio.</p>
+      </div>
+      <div class="card">
+        <h3>Llegada y estacionamiento</h3>
+        <p>Entra por la portería del acceso principal y sigue la señalética hacia acreditación y canchas. Para estacionar, pregunta en portería por los cupos de visitas.</p>
+      </div>
+      <div class="card">
+        <h3>Baños y camarines</h3>
+        <p>Camarines con duchas y casilleros cerca de las canchas.</p>
+      </div>
+      <div class="card ancha">
+        <h3>Reglas que conviene saber</h3>
+        <ul>
+          <li><b>Varones:</b> 5 categorías por llave (Abierto, 35+, 45+, 55+ y 65+). Cada partido vale 1 punto y gana el primero en llegar a 7. En octavos se juegan todos los partidos; desde cuartos la serie termina al llegar a 7, salvo que ambos capitanes acuerden jugarlos todos.</li>
+          <li><b>Damas:</b> 2 singles y 1 dobles; gana quien gane 2. En la primera ronda se juegan los 3 partidos.</li>
+          <li>Partidos al mejor de 3 sets, con súper tiebreak a 10 como tercer set y tiebreak a 7 en 6 iguales.</li>
+          <li>Dobles con <b>punto de oro</b> en 40-40, salvo el dobles de 65+, que va con ventaja.</li>
+          <li>Además de los jugadores, solo una persona del equipo puede estar en cancha. La barra mira desde afuera.</li>
+          <li>Rige el Reglamento y Código de Conducta de la Federación de Tenis de Chile. Una agresión verbal significa expulsión inmediata.</li>
+        </ul>
+      </div>
+      <div class="card ancha">
+        <h3>Organización</h3>
+        <div class="org">
+          <div><span>Director del torneo</span><b>Eliseo Osorio</b></div>
+          <div><span>Árbitro general</span><b>Marcelo Vásquez</b></div>
+          <div><span>Consultas durante el torneo</span><b>Mesa de control</b></div>
+        </div>
+        <p class="ayuda">Cambios de horario y avisos llegan a tu capitán por el grupo de capitanes y se publican aquí.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="big">Nos vemos en la <span>cancha</span></div>
+    <p>Copa Interclubes 2026 · Club Stade Français · Santiago</p>
+  </div>
+
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,205 @@
+{
+  "actualizado": "2026-11-27T20:50:00-03:00",
+  "aviso": "Cuadros oficiales del sorteo del 26 de noviembre. El orden de juego de cada llave se publica aquí.",
+  "clubes": {
+    "varones": [
+      "Stade Français",
+      "Estadio Israelita",
+      "Stadio Italiano",
+      "Estadio Croata",
+      "Club Palestino",
+      "Club Providencia",
+      "La Reina",
+      "Estadio Nacional",
+      "Club de Golf Los Leones"
+    ],
+    "damas": [
+      "Stade Français",
+      "Estadio Israelita",
+      "Stadio Italiano",
+      "Estadio Croata",
+      "Club Palestino",
+      "Club Providencia",
+      "Club de Tenis La Reina",
+      "Estadio Nacional"
+    ]
+  },
+  "sembrados": {
+    "varones": [
+      "Stade Français",
+      "Estadio Israelita",
+      "Stadio Italiano",
+      "Estadio Croata"
+    ],
+    "damas": [
+      "Stadio Italiano",
+      "Club de Tenis La Reina"
+    ]
+  },
+  "cuadros": {
+    "varones": {
+      "rondas": [
+        [
+          "Stade Français",
+          "BYE",
+          "Club de Golf Los Leones",
+          "BYE",
+          "Estadio Croata",
+          "BYE",
+          "Club Providencia",
+          "BYE",
+          "La Reina",
+          "BYE",
+          "BYE",
+          "Stadio Italiano",
+          "Estadio Nacional",
+          "Club Palestino",
+          "BYE",
+          "Estadio Israelita"
+        ],
+        [
+          "Stade Français",
+          "Club de Golf Los Leones",
+          "Estadio Croata",
+          "Club Providencia",
+          "La Reina",
+          "Stadio Italiano",
+          "",
+          "Estadio Israelita"
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          ""
+        ]
+      ],
+      "resultados": [
+        [],
+        [],
+        [],
+        []
+      ]
+    },
+    "damas": {
+      "rondas": [
+        [
+          "Stadio Italiano",
+          "Club Palestino",
+          "Stade Français",
+          "Estadio Israelita",
+          "Estadio Croata",
+          "Estadio Nacional",
+          "Club Providencia",
+          "Club de Tenis La Reina"
+        ],
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          ""
+        ]
+      ],
+      "resultados": [
+        [],
+        [],
+        []
+      ]
+    }
+  },
+  "programa": [
+    {
+      "dia": "Viernes 4 dic",
+      "nota": "Día hábil: se juega desde las 18:00.",
+      "items": [
+        {
+          "hora": "Antes de jugar",
+          "texto": "Acreditación y entrega de kits (solo el primer día que juegas)",
+          "lugar": "Mesa de acreditación"
+        },
+        {
+          "hora": "18:00",
+          "texto": "Primera ronda · primer bloque",
+          "lugar": "Canchas 1 a 12"
+        },
+        {
+          "hora": "19:30",
+          "texto": "Primera ronda · segundo bloque",
+          "lugar": "Canchas 1 a 12"
+        },
+        {
+          "hora": "21:00",
+          "texto": "Primera ronda · tercer bloque",
+          "lugar": "Canchas 1 a 12"
+        }
+      ]
+    },
+    {
+      "dia": "Sábado 5 dic",
+      "nota": "Jornada completa, bloques de 1 h 30.",
+      "items": [
+        {
+          "hora": "Antes de jugar",
+          "texto": "Acreditación para quienes debutan hoy",
+          "lugar": "Mesa de acreditación"
+        },
+        {
+          "hora": "9:00",
+          "texto": "Primera ronda · continúa",
+          "lugar": "Canchas 1 a 12"
+        },
+        {
+          "hora": "22:30",
+          "texto": "Cierre de la jornada",
+          "lugar": ""
+        }
+      ]
+    },
+    {
+      "dia": "Domingo 6 dic",
+      "nota": "Jornada completa, bloques de 1 h 30.",
+      "items": [
+        {
+          "hora": "9:00",
+          "texto": "Cuartos de final",
+          "lugar": "Canchas 1 a 12"
+        },
+        {
+          "hora": "Tarde",
+          "texto": "Semifinales",
+          "lugar": "Canchas 1 a 12"
+        }
+      ]
+    },
+    {
+      "dia": "Lunes 7 dic",
+      "nota": "Día hábil: se juega desde las 18:00.",
+      "items": [
+        {
+          "hora": "18:00",
+          "texto": "Finales varones y damas",
+          "lugar": "Cancha central"
+        },
+        {
+          "hora": "Al terminar",
+          "texto": "Premiación en cancha y brindis de cierre",
+          "lugar": "Cancha central"
+        }
+      ]
+    }
+  ]
+}
