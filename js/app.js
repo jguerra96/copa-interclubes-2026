@@ -133,7 +133,7 @@ function mostrarNominas() {
         .join("");
       return `
         <details class="nomina">
-          <summary class="cab"><b>${escapar(cat.categoria)}</b><span>${escapar(clubNomina)} · ${cat.jugadores.length} jugadores</span></summary>
+          <summary class="cab"><b>${escapar(cat.categoria)}</b><span>${cat.jugadores.length} jugadores</span></summary>
           <ol>${jugadores}</ol>
         </details>`;
     })
