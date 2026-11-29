@@ -8,7 +8,7 @@ Página para celular que se abre desde el QR de la credencial: cuadros, programa
 - `css/estilos.css`: colores y tipografías de las Bases 2026
 - `js/app.js`: arma los cuadros y el programa a partir de `datos.json`
 - `datos.json`: cuadros, resultados, programa y aviso destacado
-- `img/escudo.png`, `img/mapa.svg`: escudo de la Copa y mapa del club
+- `img/escudo.png`, `img/mapa.jpg`: escudo de la Copa y vista aérea del club
 
 ## Cómo actualizar
 
