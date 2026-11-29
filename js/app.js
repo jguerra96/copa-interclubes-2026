@@ -234,6 +234,8 @@ fetch("datos.json", { cache: "no-store" })
   .then((respuesta) => respuesta.json())
   .then((json) => {
     datos = json;
+    // Llegada y estacionamiento se muestran solo si "mostrarLlegada" es true en datos.json.
+    document.body.classList.toggle("sin-llegada", datos.mostrarLlegada !== true);
     mostrarAviso();
     mostrarCuadro();
     mostrarNominas();

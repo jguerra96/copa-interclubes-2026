@@ -877,3 +877,8 @@ html {
   width: 20px;
   height: 20px;
 }
+
+/* Llegada y estacionamiento: oculto mientras "mostrarLlegada" sea false en datos.json */
+.sin-llegada .llegada {
+  display: none !important;
+}
