@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-11-29T13:15:00-03:00",
+  "actualizado": "2026-11-29T13:00:00-03:00",
   "aviso": "Ya está el orden de juego de cada día en Programa: cruces, horas y canchas.",
   "clubes": {
     "varones": [
@@ -278,12 +278,12 @@
         },
         {
           "hora": "9:00",
-          "texto": "Varones · Cuartos: La Reina vs Stadio Italiano",
+          "texto": "Varones · Cuartos: Estadio Israelita vs ganador Estadio Nacional / Club Palestino",
           "lugar": "Canchas 8 a 11 (Abierto, 35+, 45+ y 55+) y 12 (65+)"
         },
         {
           "hora": "13:30",
-          "texto": "Varones · Cuartos: Estadio Israelita vs ganador Estadio Nacional / Club Palestino",
+          "texto": "Varones · Cuartos: La Reina vs Stadio Italiano",
           "lugar": "Canchas 1 a 4 (Abierto, 35+, 45+ y 55+) y 6 (65+)"
         },
         {
