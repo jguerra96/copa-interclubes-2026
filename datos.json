@@ -1,6 +1,7 @@
 {
-  "actualizado": "2026-11-29T16:10:00-03:00",
-  "aviso": "Ya está el orden de juego de cada día en Programa: cruces, horas y canchas.",
+  "actualizado": "2026-11-29T18:40:00-03:00",
+  "mostrarCanchas": false,
+  "aviso": "Ya está el orden de juego de cada día en Programa: cruces y horarios. Las canchas se informan más adelante.",
   "clubes": {
     "varones": [
       "Stade Français",

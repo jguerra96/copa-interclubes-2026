@@ -142,15 +142,26 @@ function mostrarNominas() {
 
 // ---------- Programa ----------
 
+// Las canchas se muestran solo si "mostrarCanchas" es true en datos.json.
+// Con false se ocultan los lugares que empiezan con "Cancha" (los datos no se borran).
+function lugarVisible(lugar) {
+  if (!lugar) return "";
+  if (datos.mostrarCanchas === false && /^canchas?\b/i.test(lugar)) return "";
+  return lugar;
+}
+
 function mostrarPrograma() {
   $("dias").innerHTML = (datos.programa || [])
     .map((dia) => {
       const filas = (dia.items || [])
-        .map((item) => `
+        .map((item) => {
+          const lugar = lugarVisible(item.lugar);
+          return `
           <div class="fila">
             <div class="h">${escapar(item.hora)}</div>
-            <div class="t">${escapar(item.texto)}${item.lugar ? `<span class="l">${escapar(item.lugar)}</span>` : ""}</div>
-          </div>`)
+            <div class="t">${escapar(item.texto)}${lugar ? `<span class="l">${escapar(lugar)}</span>` : ""}</div>
+          </div>`;
+        })
         .join("");
       const nota = dia.nota ? `<p class="nota">${escapar(dia.nota)}</p>` : "";
       return `<div class="dia"><h3>${escapar(dia.dia)}</h3>${nota}${filas}</div>`;
