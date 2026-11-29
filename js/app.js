@@ -186,7 +186,7 @@ function marcarSeccion() {
   const y = window.scrollY + 120;
   let actual = "cuadros";
   for (const id of ["cuadros", "equipos", "programa", "mapa", "info"]) {
-    if ($(id).offsetTop <= y) actual = id;
+    if (!$(id).hidden && $(id).offsetTop <= y) actual = id;
   }
   enlaces.forEach((a) => a.classList.toggle("on", a.dataset.s === actual));
 }

@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-11-29T13:00:00-03:00",
+  "actualizado": "2026-11-29T16:10:00-03:00",
   "aviso": "Ya está el orden de juego de cada día en Programa: cruces, horas y canchas.",
   "clubes": {
     "varones": [
@@ -300,25 +300,25 @@
     },
     {
       "dia": "Domingo 6 dic",
-      "nota": "Semifinales desde las 9:00 (9:00, 10:30 y 12:00). Termina cerca de las 13:30.",
+      "nota": "Semifinales desde las 11:00 (11:00, 12:30 y 14:00). Termina cerca de las 15:30.",
       "items": [
         {
-          "hora": "9:00",
+          "hora": "11:00",
           "texto": "Varones · Semifinal: ganador Stade / Los Leones vs ganador Croata / Providencia",
           "lugar": "Canchas 1 a 4 (Abierto, 35+, 45+ y 55+) y 6 (65+)"
         },
         {
-          "hora": "9:00",
+          "hora": "11:00",
           "texto": "Damas · Semifinal: ganadora Italiano / Palestino vs ganadora Stade / Israelita",
           "lugar": "Cancha 5"
         },
         {
-          "hora": "9:00",
+          "hora": "11:00",
           "texto": "Damas · Semifinal: ganadora Croata / Nacional vs ganadora Providencia / La Reina",
           "lugar": "Cancha 7"
         },
         {
-          "hora": "9:00",
+          "hora": "11:00",
           "texto": "Varones · Semifinal: ganador La Reina / Italiano vs ganador Israelita / Nacional-Palestino",
           "lugar": "Canchas 8 a 11 (Abierto, 35+, 45+ y 55+) y 12 (65+)"
         }
