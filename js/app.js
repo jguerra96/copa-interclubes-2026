@@ -220,14 +220,6 @@ $("clubesNom").addEventListener("click", (e) => {
 });
 window.addEventListener("scroll", marcarSeccion, { passive: true });
 
-// ---------- Mapa ----------
-// Se inserta el SVG en la página para que use las mismas tipografías y animaciones.
-
-fetch("img/mapa.svg")
-  .then((respuesta) => respuesta.text())
-  .then((svg) => { $("plano").innerHTML = svg; })
-  .catch(() => {}); // si falla, queda la imagen normal
-
 // ---------- Carga ----------
 
 fetch("datos.json", { cache: "no-store" })
