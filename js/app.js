@@ -132,10 +132,10 @@ function mostrarNominas() {
         .map((nombre, i) => `<li><span>${i + 1}</span>${escapar(nombre)}</li>`)
         .join("");
       return `
-        <div class="nomina">
-          <div class="cab"><b>${escapar(cat.categoria)}</b><span>${escapar(clubNomina)} · ${cat.jugadores.length} jugadores</span></div>
+        <details class="nomina">
+          <summary class="cab"><b>${escapar(cat.categoria)}</b><span>${escapar(clubNomina)} · ${cat.jugadores.length} jugadores</span></summary>
           <ol>${jugadores}</ol>
-        </div>`;
+        </details>`;
     })
     .join("");
 }

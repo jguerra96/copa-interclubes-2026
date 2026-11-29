@@ -506,12 +506,41 @@ h2 small {
   border-radius: 0 4px 4px 0;
 }
 
+.nominas {
+  align-items: start;
+}
+
 .nomina .cab {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
+  align-items: center;
   gap: 10px;
-  padding: 10px 12px 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.nomina .cab::-webkit-details-marker {
+  display: none;
+}
+
+.nomina .cab::after {
+  content: "";
+  flex: 0 0 auto;
+  width: 9px;
+  height: 9px;
+  margin: 0 4px 4px 2px;
+  border-right: 2px solid var(--oro);
+  border-bottom: 2px solid var(--oro);
+  transform: rotate(45deg);
+  transition: transform .2s;
+}
+
+.nomina[open] .cab::after {
+  transform: rotate(225deg);
+  margin-bottom: -4px;
+}
+
+.nomina[open] .cab {
   border-bottom: 1px solid var(--linea);
 }
 
@@ -532,6 +561,7 @@ h2 small {
   text-transform: uppercase;
   color: var(--tenue);
   text-align: right;
+  margin-left: auto;
 }
 
 .nomina ol {
