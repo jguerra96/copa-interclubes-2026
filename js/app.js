@@ -1,5 +1,5 @@
 // Copa Interclubes 2026 · página pública
-// Los cuadros, resultados, programa y aviso se leen desde datos.json.
+// Los cuadros, nóminas, resultados, programa y aviso se leen desde datos.json.
 // Para actualizar la página basta con editar ese archivo.
 
 const RONDAS = {
@@ -99,6 +99,47 @@ function mostrarCuadro() {
   $("formato").textContent = FORMATO[rama];
 }
 
+// ---------- Equipos ----------
+
+let ramaNomina = "varones";
+let clubNomina = "";
+
+function clubesConNomina() {
+  const nominas = datos.nominas || {};
+  return Object.keys(nominas).filter((club) => (nominas[club][ramaNomina] || []).length);
+}
+
+function mostrarNominas() {
+  $("nVar").classList.toggle("on", ramaNomina === "varones");
+  $("nDam").classList.toggle("on", ramaNomina === "damas");
+
+  const clubes = clubesConNomina();
+  if (!clubes.includes(clubNomina)) clubNomina = clubes[0] || "";
+
+  $("clubesNom").innerHTML = clubes
+    .map((club) => `<button data-c="${escapar(club)}" class="${club === clubNomina ? "on" : ""}">${escapar(club)}</button>`)
+    .join("");
+
+  if (!clubNomina) {
+    $("nominas").innerHTML = '<p class="sub">Aún no hay nóminas publicadas en esta rama.</p>';
+    return;
+  }
+
+  const categorias = datos.nominas[clubNomina][ramaNomina];
+  $("nominas").innerHTML = categorias
+    .map((cat) => {
+      const jugadores = (cat.jugadores || [])
+        .map((nombre, i) => `<li><span>${i + 1}</span>${escapar(nombre)}</li>`)
+        .join("");
+      return `
+        <div class="nomina">
+          <div class="cab"><b>${escapar(cat.categoria)}</b><span>${escapar(clubNomina)} · ${cat.jugadores.length} jugadores</span></div>
+          <ol>${jugadores}</ol>
+        </div>`;
+    })
+    .join("");
+}
+
 // ---------- Programa ----------
 
 function mostrarPrograma() {
@@ -144,7 +185,7 @@ const enlaces = document.querySelectorAll("nav.secc a");
 function marcarSeccion() {
   const y = window.scrollY + 120;
   let actual = "cuadros";
-  for (const id of ["cuadros", "programa", "mapa", "info"]) {
+  for (const id of ["cuadros", "equipos", "programa", "mapa", "info"]) {
     if ($(id).offsetTop <= y) actual = id;
   }
   enlaces.forEach((a) => a.classList.toggle("on", a.dataset.s === actual));
@@ -157,6 +198,14 @@ $("rondas").addEventListener("click", (e) => {
   if (!boton) return;
   ronda = Number(boton.dataset.r);
   mostrarCuadro();
+});
+$("nVar").addEventListener("click", () => { ramaNomina = "varones"; mostrarNominas(); });
+$("nDam").addEventListener("click", () => { ramaNomina = "damas"; mostrarNominas(); });
+$("clubesNom").addEventListener("click", (e) => {
+  const boton = e.target.closest("button");
+  if (!boton) return;
+  clubNomina = boton.dataset.c;
+  mostrarNominas();
 });
 window.addEventListener("scroll", marcarSeccion, { passive: true });
 
@@ -176,6 +225,7 @@ fetch("datos.json", { cache: "no-store" })
     datos = json;
     mostrarAviso();
     mostrarCuadro();
+    mostrarNominas();
     mostrarPrograma();
     marcarSeccion();
   })

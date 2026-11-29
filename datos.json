@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-11-27T20:50:00-03:00",
+  "actualizado": "2026-11-29T10:45:00-03:00",
   "aviso": "Cuadros oficiales del sorteo del 26 de noviembre. El orden de juego de cada llave se publica aquí.",
   "clubes": {
     "varones": [
@@ -119,6 +119,61 @@
         [],
         []
       ]
+    }
+  },
+  "nominas": {
+    "Stade Français": {
+      "varones": [
+        {
+          "categoria": "Abierto",
+          "jugadores": [
+            "José Tomás Campos",
+            "Samuel Ávila",
+            "Felipe Fritz",
+            "Nicolás Negrete",
+            "Pablo Rojas León"
+          ]
+        },
+        {
+          "categoria": "35+",
+          "jugadores": [
+            "Andrés Muñoz",
+            "Javier Ortiz",
+            "Sergio Negrete",
+            "Julio Pino",
+            "Óscar Mayorga"
+          ]
+        },
+        {
+          "categoria": "45+",
+          "jugadores": [
+            "Claudio Alvarado",
+            "Rafael Bustos Palma",
+            "Max Nudman",
+            "Pablo Rojas",
+            "Alberto Garrido"
+          ]
+        },
+        {
+          "categoria": "55+",
+          "jugadores": [
+            "Hernán Sepúlveda",
+            "Ian Mac Niven",
+            "Tom Stark",
+            "Felipe Yarra",
+            "Rodrigo Izurieta"
+          ]
+        },
+        {
+          "categoria": "65+",
+          "jugadores": [
+            "Rafael Bustos Sr.",
+            "Tito Reyno",
+            "Sergio Cabezas"
+          ]
+        }
+      ],
+      "damas": []
     }
   },
   "programa": [

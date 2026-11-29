@@ -147,7 +147,7 @@ nav.secc {
 
 nav.secc .wrap {
   display: grid;
-  grid-template-columns: repeat(4,1fr);
+  grid-template-columns: repeat(5,1fr);
   gap: 4px;
   padding-block: 8px;
 }
@@ -162,9 +162,16 @@ nav.secc a {
   letter-spacing: .08em;
   text-transform: uppercase;
   font-size: 15px;
-  padding: 9px 4px;
+  padding: 9px 2px;
   border-radius: 3px;
   background: var(--tarjeta);
+}
+
+@media (max-width:400px) {
+  nav.secc a {
+    font-size: 13px;
+    letter-spacing: .04em;
+  }
 }
 
 nav.secc a.on {
@@ -453,6 +460,113 @@ h2 small {
   margin-top: 14px;
   font-size: 14px;
   color: var(--tenue);
+}
+
+/* Equipos */
+.clubes-nom {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.clubes-nom button {
+  border: 1px solid var(--linea);
+  background: transparent;
+  font-family: var(--cond);
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  font-size: 13px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  color: var(--tenue);
+}
+
+.clubes-nom button.on {
+  border-color: var(--oro);
+  color: var(--oro);
+}
+
+.nominas {
+  display: grid;
+  gap: 10px;
+}
+
+@media (min-width:620px) {
+  .nominas {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.nomina {
+  background: var(--tarjeta);
+  border: 1px solid var(--linea);
+  border-left: 4px solid var(--oro);
+  border-radius: 0 4px 4px 0;
+}
+
+.nomina .cab {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px 8px;
+  border-bottom: 1px solid var(--linea);
+}
+
+.nomina .cab b {
+  font-family: var(--disp);
+  font-weight: 400;
+  font-size: 24px;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+  color: var(--oro);
+}
+
+.nomina .cab span {
+  font-family: var(--cond);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--tenue);
+  text-align: right;
+}
+
+.nomina ol {
+  list-style: none;
+  margin: 0;
+  padding: 4px 12px 8px;
+}
+
+.nomina li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  font-family: var(--cond);
+  font-weight: 700;
+  font-size: 19px;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.nomina li + li {
+  border-top: 1px dashed var(--linea);
+}
+
+.nomina li span {
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  background: var(--noche3);
+  color: var(--tenue);
+  font-family: var(--disp);
+  font-size: 13px;
+  border-radius: 2px;
 }
 
 /* Programa */

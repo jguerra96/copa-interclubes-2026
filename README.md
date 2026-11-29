@@ -17,5 +17,6 @@ Solo hay que editar `datos.json`:
 - `aviso`: texto del recuadro amarillo (vacío para ocultarlo)
 - `cuadros.varones.rondas` / `cuadros.damas.rondas`: un arreglo por ronda; el equipo que avanza se escribe en la ronda siguiente
 - `cuadros.*.resultados`: marcador de cada llave, por ronda (por ejemplo `"7-3"`)
+- `nominas`: jugadores de cada club por rama y categoría (`"Club": { "varones": [{ "categoria": "Abierto", "jugadores": [...] }], "damas": [] }`)
 - `programa`: días con sus horarios
 - `actualizado`: fecha y hora de la última actualización

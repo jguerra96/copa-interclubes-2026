@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Copa Interclubes 2026 · Stade Français</title>
-  <meta name="description" content="Cuadros, programa, mapa del club e información para jugadores de la Copa Interclubes 2026, 4 al 7 de diciembre en el Club Stade Français.">
+  <meta name="description" content="Cuadros, equipos, programa, mapa del club e información para jugadores de la Copa Interclubes 2026, 4 al 7 de diciembre en el Club Stade Français.">
   <meta name="theme-color" content="#0A1230">
   <link rel="icon" type="image/png" href="img/escudo.png">
   <link rel="stylesheet" href="css/estilos.css">
@@ -25,6 +25,7 @@
 <nav class="secc" aria-label="Secciones">
   <div class="wrap">
     <a href="#cuadros" data-s="cuadros">Cuadros</a>
+    <a href="#equipos" data-s="equipos">Equipos</a>
     <a href="#programa" data-s="programa">Programa</a>
     <a href="#mapa" data-s="mapa">Mapa</a>
     <a href="#info" data-s="info">Info</a>
@@ -49,6 +50,17 @@
       <div class="chips" id="chips"></div>
     </div>
     <p class="formato" id="formato"></p>
+  </section>
+
+  <section id="equipos">
+    <h2>Equipos <small>Nóminas por club</small></h2>
+    <p class="sub">Jugadores inscritos por categoría. Cada club envía su nómina hasta el <b>martes 1 de diciembre</b> y la publicamos aquí apenas llega.</p>
+    <div class="seg" role="tablist">
+      <button id="nVar" class="on" role="tab">Varones</button>
+      <button id="nDam" role="tab">Damas</button>
+    </div>
+    <div class="clubes-nom" id="clubesNom"></div>
+    <div class="nominas" id="nominas"></div>
   </section>
 
   <section id="programa">
