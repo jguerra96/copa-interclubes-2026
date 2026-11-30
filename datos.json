@@ -1,8 +1,8 @@
 {
-  "actualizado": "2026-11-29T19:55:00-03:00",
+  "actualizado": "2026-11-30T15:30:00-03:00",
   "mostrarCanchas": false,
   "mostrarLlegada": false,
-  "aviso": "Ya está el orden de juego de cada día en Programa: cruces y horarios. Las canchas se informan más adelante.",
+  "aviso": "Cambio de horario: Stade Français vs Club de Golf Los Leones pasa al sábado 5 a las 13:30, y La Reina vs Stadio Italiano al viernes 4 a las 17:00. Las canchas se informan más adelante.",
   "clubes": {
     "varones": [
       "Stade Français",
@@ -254,7 +254,7 @@
         },
         {
           "hora": "17:00",
-          "texto": "Varones · Cuartos: Stade Français vs Club de Golf Los Leones",
+          "texto": "Varones · Cuartos: La Reina vs Stadio Italiano",
           "lugar": "Canchas 1 a 4 (Abierto, 35+, 45+ y 55+) y 6 (65+)"
         },
         {
@@ -295,7 +295,7 @@
         },
         {
           "hora": "13:30",
-          "texto": "Varones · Cuartos: La Reina vs Stadio Italiano",
+          "texto": "Varones · Cuartos: Stade Français vs Club de Golf Los Leones",
           "lugar": "Canchas 1 a 4 (Abierto, 35+, 45+ y 55+) y 6 (65+)"
         },
         {
