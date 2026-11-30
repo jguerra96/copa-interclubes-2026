@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Árbitros · Copa Interclubes 2026</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0A1230">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Árbitros Copa">
+  <link rel="icon" type="image/png" href="img/escudo.png">
+  <link rel="apple-touch-icon" href="img/escudo.png">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/arbitros.css">
+</head>
+<body class="arb">
+
+<!-- Entrada con PIN -->
+<section id="vLogin" class="vista login" hidden>
+  <img src="img/escudo.png" alt="" width="64" height="92">
+  <div class="eyebrow">Copa Interclubes 2026</div>
+  <h1>Árbitros</h1>
+  <p class="sub" id="loginAviso">Ingresa el PIN del torneo para cargar resultados.</p>
+  <label class="campo">
+    <span>Tu nombre</span>
+    <input id="nombre" type="text" autocomplete="name" placeholder="Ej: Marcelo" maxlength="30">
+  </label>
+  <div class="pin" id="pinPuntos" aria-live="polite"></div>
+  <div class="teclado" id="teclado">
+    <button data-n="1">1</button><button data-n="2">2</button><button data-n="3">3</button>
+    <button data-n="4">4</button><button data-n="5">5</button><button data-n="6">6</button>
+    <button data-n="7">7</button><button data-n="8">8</button><button data-n="9">9</button>
+    <button data-n="borrar" class="sec" aria-label="Borrar">⌫</button><button data-n="0">0</button><button data-n="ok" class="ok">Entrar</button>
+  </div>
+  <p class="error" id="loginError" role="alert"></p>
+</section>
+
+<!-- Lista de cruces -->
+<section id="vLista" class="vista" hidden>
+  <header class="barra">
+    <img src="img/escudo.png" alt="" width="30" height="43">
+    <div class="t"><small>Árbitros</small><b id="hola">Cruces</b></div>
+    <span class="sync" id="sync"></span>
+    <button class="salir" id="salir">Salir</button>
+  </header>
+  <div class="wrap" id="lista"></div>
+</section>
+
+<!-- Un cruce -->
+<section id="vCruce" class="vista" hidden>
+  <header class="barra">
+    <button class="volver" id="volver" aria-label="Volver a los cruces">‹</button>
+    <div class="t"><small id="cRonda"></small><b id="cHora"></b></div>
+    <span class="sync" id="sync2"></span>
+  </header>
+  <div class="marcador" id="marcador"></div>
+  <div class="wrap">
+    <div id="serieAcciones"></div>
+    <div id="partidosCruce"></div>
+    <button class="enlace" id="cerrarManual">Cerrar la serie a mano (W.O. u otro motivo)</button>
+    <p class="regla" id="regla"></p>
+  </div>
+</section>
+
+<!-- Hoja inferior para editar -->
+<div class="velo" id="velo" hidden></div>
+<div class="hoja" id="hoja" role="dialog" aria-modal="true" hidden></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script src="js/torneo.js"></script>
+<script src="js/arbitros.js"></script>
+</body>
+</html>
