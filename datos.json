@@ -260,12 +260,12 @@
         {
           "hora": "17:00",
           "texto": "Varones · Cuartos: La Reina vs Stadio Italiano",
-          "lugar": "Canchas 1 a 4 (Abierto, 35+, 45+ y 55+) y 5 (65+)"
+          "lugar": "Canchas 1 (35+), 2 (55+), 3 (Abierto), 4 (45+) y 5 (65+)"
         },
         {
           "hora": "17:00",
           "texto": "Varones · Octavos: Estadio Nacional vs Club Palestino (se juegan los 13 partidos)",
-          "lugar": "Canchas 7 a 10 (Abierto, 35+, 45+ y 55+) y 11 (65+)"
+          "lugar": "Canchas 7 (Abierto), 8 (35+), 9 (55+), 10 (45+) y 11 (65+)"
         }
       ]
     },
@@ -281,7 +281,7 @@
         {
           "hora": "9:00",
           "texto": "Varones · Cuartos: Estadio Croata vs Club Providencia",
-          "lugar": "Canchas 1 a 4 (Abierto, 35+, 45+ y 55+) y 6 (65+)"
+          "lugar": "Canchas 1 (35+), 2 (55+), 3 (Abierto), 4 (45+) y 6 (65+)"
         },
         {
           "hora": "9:00",
@@ -291,7 +291,7 @@
         {
           "hora": "9:00",
           "texto": "Varones · Cuartos: Estadio Israelita vs ganador Estadio Nacional / Club Palestino",
-          "lugar": "Canchas 8 a 11 (Abierto, 35+, 45+ y 55+) y 12 (65+)"
+          "lugar": "Canchas 8 (35+), 9 (55+), 10 (Abierto), 11 (45+) y 12 (65+)"
         },
         {
           "hora": "9:00",
@@ -301,7 +301,7 @@
         {
           "hora": "13:30",
           "texto": "Varones · Cuartos: Stade Français vs Club de Golf Los Leones",
-          "lugar": "Canchas 1 a 4 (Abierto, 35+, 45+ y 55+) y 6 (65+)"
+          "lugar": "Canchas 1 (35+), 2 (55+), 3 (Abierto), 4 (45+) y 6 (65+)"
         },
         {
           "hora": "13:30",
@@ -322,7 +322,7 @@
         {
           "hora": "11:00",
           "texto": "Varones · Semifinal: ganador Stade / Los Leones vs ganador Croata / Providencia",
-          "lugar": "Canchas 1 a 4 (Abierto, 35+, 45+ y 55+) y 6 (65+)"
+          "lugar": "Canchas 1 (35+), 2 (55+), 3 (Abierto), 4 (45+) y 6 (65+)"
         },
         {
           "hora": "11:00",
@@ -337,7 +337,7 @@
         {
           "hora": "11:00",
           "texto": "Varones · Semifinal: ganador La Reina / Italiano vs ganador Israelita / Nacional-Palestino",
-          "lugar": "Canchas 8 a 11 (Abierto, 35+, 45+ y 55+) y 12 (65+)"
+          "lugar": "Canchas 8 (35+), 9 (55+), 10 (Abierto), 11 (45+) y 12 (65+)"
         }
       ]
     },
@@ -348,7 +348,7 @@
         {
           "hora": "17:00",
           "texto": "Varones · Final",
-          "lugar": "Canchas 1 a 4 (Abierto, 35+, 45+ y 55+) y 6 (65+)"
+          "lugar": "Canchas 1 (35+), 2 (55+), 3 (Abierto), 4 (45+) y 6 (65+)"
         },
         {
           "hora": "17:00",
