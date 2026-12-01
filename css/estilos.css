@@ -1113,3 +1113,39 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .vivo i, .vivo-card, .rondas button.hay-vivo::after { animation: none; }
 }
+
+.detalle .pj {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  margin-top: -2px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--blanco);
+}
+
+.detalle .pj i {
+  font-style: normal;
+  font-family: var(--cond);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--tenue);
+}
+
+.detalle .pj .g {
+  color: var(--oro);
+}
+
+.detalle li.prox .pw {
+  font-size: 12px;
+  letter-spacing: .14em;
+  color: var(--tenue);
+}
+
+.detalle li.juega .pj {
+  font-size: 16px;
+}

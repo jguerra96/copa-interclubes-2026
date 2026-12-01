@@ -89,7 +89,10 @@ function escribirMarcador(sets, wo, ret) {
 function aplicar(estado, d) {
   if (d.accion === "partido") {
     estado.partidos[d.cruce] = { ...(estado.partidos[d.cruce] || {}) };
-    estado.partidos[d.cruce][d.partido] = { estado: d.estado, ganador: d.ganador || "", marcador: d.marcador || "", pendiente: true };
+    estado.partidos[d.cruce][d.partido] = {
+      estado: d.estado, ganador: d.ganador || "", marcador: d.marcador || "",
+      jugadoresA: d.jugadoresA || "", jugadoresB: d.jugadoresB || "", pendiente: true,
+    };
   } else if (d.accion === "serie") {
     estado.series[d.cruce] = { estado: d.estado, ganador: d.ganador || "", acuerdo: !!d.acuerdo, pendiente: true };
   }
@@ -301,8 +304,8 @@ function pintarCruce() {
       html += `
         <button class="pt ${est}" data-p="${p.id}">
           <div class="pt-cab"><b>${escapar(p.tipo)}</b><small>${Torneo.horaTurno(c.id, p.turno)}</small>${etiqueta}${r.pendiente ? '<span class="pend">enviando</span>' : ""}</div>
-          <div class="lado${r.ganador === c.a ? " g" : ""}"><span class="n">${escapar(corto(c.a))}</span><span class="s">${sets.a}</span></div>
-          <div class="lado${r.ganador === c.b ? " g" : ""}"><span class="n">${escapar(corto(c.b))}</span><span class="s">${sets.b}</span></div>
+          <div class="lado${r.ganador === c.a ? " g" : ""}"><span class="n"><span class="club">${escapar(corto(c.a))}</span>${r.jugadoresA ? `<em>${escapar(r.jugadoresA)}</em>` : ""}</span><span class="s">${sets.a}</span></div>
+          <div class="lado${r.ganador === c.b ? " g" : ""}"><span class="n"><span class="club">${escapar(corto(c.b))}</span>${r.jugadoresB ? `<em>${escapar(r.jugadoresB)}</em>` : ""}</span><span class="s">${sets.b}</span></div>
           ${est ? "" : '<div class="cargar">Toca para cargar</div>'}
         </button>`;
     }
@@ -337,7 +340,12 @@ function editarPartido(pid) {
   const r = c.partidos[pid] || { estado: "por jugar" };
   const m = leerMarcador(r.marcador);
   const sets = [0, 1, 2].map((i) => (m.sets[i] ? m.sets[i].slice() : [null, null]));
-  ed = { c, p, estado: r.estado || "por jugar", ganador: r.ganador || "", sets, wo: m.wo, ret: m.ret, celda: null };
+  const lista = (t) => String(t || "").split("/").map((x) => x.trim()).filter(Boolean);
+  ed = {
+    c, p, estado: r.estado || "por jugar", ganador: r.ganador || "", sets, wo: m.wo, ret: m.ret, celda: null,
+    jug: { a: lista(r.jugadoresA), b: lista(r.jugadoresB) },
+    otro: "", // lado donde se está escribiendo un nombre que no está en la nómina
+  };
   ed.celda = primeraVacia();
   pintarEditor();
 }
@@ -358,6 +366,42 @@ function ganadorPorSets() {
   if (a >= 2) return ed.c.a;
   if (b >= 2) return ed.c.b;
   return "";
+}
+
+// Cuántos jugadores por lado: 2 en dobles, 1 en singles
+function cupo() {
+  return ed.p.tipo === "Dobles" ? 2 : 1;
+}
+
+function jugadoresHtml(lado) {
+  const club = lado === "a" ? ed.c.a : ed.c.b;
+  const elegidos = ed.jug[lado];
+  const nomina = Torneo.nomina(datos, club, ed.c.rama, ed.p.cat);
+  const nombres = [...new Set([...nomina, ...elegidos])];
+  const chips = nombres
+    .map((n) => `<button class="jug${elegidos.includes(n) ? " on" : ""}" data-jug="${lado}" data-nom="${escapar(n)}">${escapar(n)}</button>`)
+    .join("");
+  const otro = ed.otro === lado
+    ? `<div class="otro"><input id="otroNombre" type="text" placeholder="Nombre y apellido" maxlength="40" autocomplete="off">
+        <button class="btn" data-otro-ok="${lado}">Agregar</button></div>`
+    : `<button class="jug mas" data-otro="${lado}">+ Otro</button>`;
+  const falta = nomina.length ? "" : '<small class="sin-nom">Sin nómina cargada: escribe el nombre.</small>';
+  return `
+    <div class="jlado">
+      <div class="jt"><b>${escapar(corto(club))}</b><span>${elegidos.length}/${cupo()}</span></div>
+      ${falta}
+      <div class="jchips">${chips}${otro}</div>
+    </div>`;
+}
+
+function elegirJugador(lado, nombre) {
+  const lista = ed.jug[lado];
+  const i = lista.indexOf(nombre);
+  if (i >= 0) lista.splice(i, 1);
+  else {
+    lista.push(nombre);
+    while (lista.length > cupo()) lista.shift();
+  }
 }
 
 function pintarEditor() {
@@ -383,6 +427,10 @@ function pintarEditor() {
     <div class="h-cab"><div><small>${escapar(c.a)} vs ${escapar(c.b)}</small><h2>${escapar(titulo)}</h2></div>
       <span class="hora">${Torneo.horaTurno(c.id, p.turno)}</span></div>
 
+    <div class="et">Jugadores <span>toca sus nombres</span></div>
+    <div class="jugadores">${jugadoresHtml("a")}${jugadoresHtml("b")}</div>
+
+    <div class="et">Estado</div>
     <div class="seg3">${estados.map(([v, t]) => `<button data-estado="${v}" class="${ed.estado === v ? "on " + v.replace(" ", "") : ""}">${t}</button>`).join("")}</div>
 
     <div class="et">Marcador <span>toca una casilla</span></div>
@@ -415,7 +463,19 @@ function tocarEditor(e) {
   if (!b || !ed) return;
   const { c } = ed;
 
-  if (b.dataset.estado) {
+  if (b.dataset.jug) {
+    elegirJugador(b.dataset.jug, b.dataset.nom);
+  } else if (b.dataset.otro) {
+    ed.otro = b.dataset.otro;
+    pintarEditor();
+    const campo = $("otroNombre");
+    if (campo) campo.focus();
+    return;
+  } else if (b.dataset.otroOk) {
+    const nombre = ($("otroNombre").value || "").trim();
+    if (nombre) elegirJugador(b.dataset.otroOk, nombre);
+    ed.otro = "";
+  } else if (b.dataset.estado) {
     ed.estado = b.dataset.estado;
     if (ed.estado === "por jugar") ed.ganador = "";
   } else if (b.dataset.celda) {
@@ -466,6 +526,8 @@ function tocarEditor(e) {
       estado: ed.estado,
       ganador: ed.estado === "terminado" ? ed.ganador : "",
       marcador: escribirMarcador(ed.sets, ed.wo, ed.ret),
+      jugadoresA: ed.jug.a.join(" / "),
+      jugadoresB: ed.jug.b.join(" / "),
     });
     ed = null;
     cerrarHoja();
@@ -618,6 +680,12 @@ $("serieAcciones").addEventListener("click", (e) => {
 
 $("cerrarManual").addEventListener("click", cerrarSerieManual);
 $("hoja").addEventListener("click", (e) => (ed ? tocarEditor(e) : tocarCierre(e)));
+$("hoja").addEventListener("keydown", (e) => {
+  if (e.key !== "Enter" || e.target.id !== "otroNombre") return;
+  e.preventDefault();
+  const ok = $("hoja").querySelector("[data-otro-ok]");
+  if (ok) ok.click();
+});
 $("velo").addEventListener("click", () => { ed = null; cerrarHoja(); });
 $("volver").addEventListener("click", () => history.back());
 $("salir").addEventListener("click", () => salir());

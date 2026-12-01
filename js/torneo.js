@@ -168,7 +168,10 @@ const Torneo = (() => {
     const ahora = new Date().toISOString();
     if (d.accion === "partido") {
       est.partidos[d.cruce] = est.partidos[d.cruce] || {};
-      est.partidos[d.cruce][d.partido] = { estado: d.estado, ganador: d.ganador || "", marcador: d.marcador || "", t: ahora, por: d.por || "" };
+      est.partidos[d.cruce][d.partido] = {
+        estado: d.estado, ganador: d.ganador || "", marcador: d.marcador || "",
+        jugadoresA: d.jugadoresA || "", jugadoresB: d.jugadoresB || "", t: ahora, por: d.por || "",
+      };
     } else if (d.accion === "serie") {
       est.series[d.cruce] = { estado: d.estado, ganador: d.ganador || "", acuerdo: !!d.acuerdo, t: ahora, por: d.por || "" };
     }
@@ -202,5 +205,13 @@ const Torneo = (() => {
     },
   };
 
-  return { partidosDe, regla, idCruce, inicioDe, horaTurno, armarCuadro, todosLosCruces, NOMBRE_RONDA, api, contar };
+  // Nómina de un club para una categoría (para elegir jugadores)
+  function nomina(datos, club, rama, cat) {
+    const n = ((datos.nominas || {})[club] || {})[rama] || [];
+    if (rama === "damas") return n.flatMap((c) => c.jugadores || []);
+    const c = n.find((x) => x.categoria === cat);
+    return c ? c.jugadores || [] : [];
+  }
+
+  return { nomina, partidosDe, regla, idCruce, inicioDe, horaTurno, armarCuadro, todosLosCruces, NOMBRE_RONDA, api, contar };
 })();

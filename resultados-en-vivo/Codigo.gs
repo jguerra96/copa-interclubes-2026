@@ -10,13 +10,14 @@
  */
 
 const HOJAS = {
-  partidos: ["Cruce", "Partido", "Equipo A", "Equipo B", "Estado", "Ganador", "Marcador", "Actualizado", "Por"],
+  partidos: ["Cruce", "Partido", "Equipo A", "Equipo B", "Estado", "Ganador", "Marcador", "Actualizado", "Por", "Jugadores A", "Jugadores B"],
   series: ["Cruce", "Equipo A", "Equipo B", "Estado", "Ganador", "Acuerdo capitanes", "Actualizado", "Por"],
   registro: ["Fecha", "Por", "Acción", "Cruce", "Detalle"],
 };
 const SEGUNDOS_CACHE = 8;
 
-/** Ejecutar una vez: crea las hojas y el PIN inicial. */
+/** Ejecutar una vez: crea las hojas y el PIN inicial. Se puede volver a
+ *  ejecutar sin perder datos (solo reescribe los títulos y no toca el PIN). */
 function configurar() {
   const libro = SpreadsheetApp.getActive();
   const nombres = { partidos: "Partidos", series: "Series", registro: "Registro" };
@@ -28,6 +29,7 @@ function configurar() {
   });
   // Texto plano para que "6-4" no se convierta en fecha
   libro.getSheetByName("Partidos").getRange("A:G").setNumberFormat("@");
+  libro.getSheetByName("Partidos").getRange("J:K").setNumberFormat("@");
   libro.getSheetByName("Series").getRange("A:F").setNumberFormat("@");
   let config = libro.getSheetByName("Config");
   if (!config) {
@@ -69,7 +71,7 @@ function doPost(e) {
       if (!d.cruce || !d.partido) return json({ ok: false, error: "Falta el partido" });
       guardarFila("Partidos", [d.cruce, d.partido], [
         d.cruce, d.partido, texto(d.a), texto(d.b), texto(d.estado) || "por jugar",
-        texto(d.ganador), texto(d.marcador), ahora, por,
+        texto(d.ganador), texto(d.marcador), ahora, por, texto(d.jugadoresA), texto(d.jugadoresB),
       ]);
       registrar(ahora, por, "Partido " + d.partido, d.cruce, [d.estado, d.ganador, d.marcador].filter(String).join(" · "));
     } else if (d.accion === "serie") {
@@ -110,6 +112,8 @@ function leerEstado(forzar) {
       marcador: texto(f[6]),
       t: fecha(f[7]),
       por: texto(f[8]),
+      jugadoresA: texto(f[9]),
+      jugadoresB: texto(f[10]),
     };
   });
 

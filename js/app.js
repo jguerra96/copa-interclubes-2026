@@ -24,6 +24,7 @@ let rama = "varones";
 let ronda = 0;
 let eligioRonda = false;
 const abiertos = new Set(); // llaves con el detalle de partidos abierto
+const cerrados = new Set(); // llaves en vivo cuyo detalle se cerró a mano
 
 const $ = (id) => document.getElementById(id);
 
@@ -67,24 +68,40 @@ function marcadorDelGanador(marcador, ganadorEsB) {
   return String(marcador).replace(/(\d+)-(\d+)/g, "$2-$1");
 }
 
+// Jugadores de un partido: "Campos vs Morgado" (el ganador destacado)
+function jugadoresHtml(cruce, r) {
+  if (!r.jugadoresA && !r.jugadoresB) return "";
+  const lado = (nombres, club) => {
+    const clase = r.estado === "terminado" && r.ganador === club ? ' class="g"' : "";
+    return `<span${clase}>${escapar(nombres || corto(club))}</span>`;
+  };
+  return `<div class="pj">${lado(r.jugadoresA, cruce.a)}<i>vs</i>${lado(r.jugadoresB, cruce.b)}</div>`;
+}
+
 function detallePartidos(cruce) {
+  // Se muestran los partidos jugados, en juego, y los próximos que ya tienen jugadores
   const filas = Torneo.partidosDe(cruce.rama)
     .map((p) => ({ p, r: cruce.partidos[p.id] }))
-    .filter(({ r }) => r && (r.estado === "terminado" || r.estado === "en juego"));
+    .filter(({ r }) => r && (r.estado === "terminado" || r.estado === "en juego" || r.jugadoresA || r.jugadoresB));
   if (!filas.length) return "";
 
   const lista = filas
     .map(({ p, r }) => {
       const nombre = cruce.rama === "damas" ? p.tipo : `${p.cat} · ${p.tipo}`;
+      const jugadores = jugadoresHtml(cruce, r);
       if (r.estado === "en juego") {
-        return `<li><span class="pl">${escapar(nombre)}</span><span class="pw">${SENAL_VIVO}</span><span class="pm">${escapar(r.marcador || "")}</span></li>`;
+        return `<li class="juega"><span class="pl">${escapar(nombre)}</span><span class="pw">${SENAL_VIVO}</span><span class="pm">${escapar(r.marcador || "")}</span>${jugadores}</li>`;
+      }
+      if (r.estado !== "terminado") {
+        return `<li class="prox"><span class="pl">${escapar(nombre)}</span><span class="pw">Próximo</span><span class="pm">${Torneo.horaTurno(cruce.id, p.turno)}</span>${jugadores}</li>`;
       }
       const ganaB = r.ganador === cruce.b;
-      return `<li><span class="pl">${escapar(nombre)}</span><span class="pw">${escapar(corto(r.ganador))}</span><span class="pm">${escapar(marcadorDelGanador(r.marcador || "", ganaB))}</span></li>`;
+      return `<li><span class="pl">${escapar(nombre)}</span><span class="pw">${escapar(corto(r.ganador))}</span><span class="pm">${escapar(marcadorDelGanador(r.marcador || "", ganaB))}</span>${jugadores}</li>`;
     })
     .join("");
 
-  const abierto = abiertos.has(cruce.id) ? " open" : "";
+  // Abierto si alguien lo abrió, o si se está jugando y nadie lo cerró
+  const abierto = abiertos.has(cruce.id) || (cruce.envivo && !cerrados.has(cruce.id)) ? " open" : "";
   return `
     <details class="detalle" data-id="${cruce.id}"${abierto}>
       <summary>Partidos <span>${cruce.jugados} de ${cruce.regla.total} jugados</span></summary>
@@ -312,8 +329,13 @@ $("rondas").addEventListener("click", (e) => {
 $("partidos").addEventListener("toggle", (e) => {
   const d = e.target;
   if (!d.matches || !d.matches("details.detalle")) return;
-  if (d.open) abiertos.add(d.dataset.id);
-  else abiertos.delete(d.dataset.id);
+  if (d.open) {
+    abiertos.add(d.dataset.id);
+    cerrados.delete(d.dataset.id);
+  } else {
+    abiertos.delete(d.dataset.id);
+    cerrados.add(d.dataset.id);
+  }
 }, true);
 $("envivo").addEventListener("click", (e) => {
   const tarjeta = e.target.closest(".vivo-card");

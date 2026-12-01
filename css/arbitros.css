@@ -593,7 +593,7 @@ body.demo::after {
   color: var(--blanco);
 }
 
-.lado.g .n::after {
+.lado.g .club::after {
   content: " ✓";
   color: var(--oro);
 }
@@ -910,4 +910,102 @@ body.demo::after {
 @media (prefers-reduced-motion: reduce) {
   .chipe.vivo i { animation: none; }
   .hoja { transition: none; }
+}
+
+/* ---------- Jugadores ---------- */
+.lado .n em {
+  display: block;
+  font-family: var(--body);
+  font-style: normal;
+  font-weight: 500;
+  font-size: 13px;
+  text-transform: none;
+  color: var(--tenue);
+  margin-top: 1px;
+}
+
+.lado.g .n em {
+  color: var(--blanco);
+}
+
+.jugadores {
+  display: grid;
+  gap: 12px;
+}
+
+.jt {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.jt b {
+  font-family: var(--cond);
+  font-weight: 800;
+  font-size: 17px;
+  text-transform: uppercase;
+}
+
+.jt span {
+  font-size: 13px;
+  color: var(--tenue);
+}
+
+.sin-nom {
+  display: block;
+  color: var(--tenue);
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.jchips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.jug {
+  border: 1px solid var(--linea);
+  background: var(--tarjeta);
+  border-radius: 999px;
+  min-height: 40px;
+  padding: 6px 14px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--blanco);
+}
+
+.jug.on {
+  background: var(--oro);
+  border-color: var(--oro);
+  color: var(--noche);
+}
+
+.jug.mas {
+  border-style: dashed;
+  color: var(--oro);
+}
+
+.otro {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+}
+
+.otro input {
+  flex: 1 1 auto;
+  min-width: 0;
+  font: inherit;
+  font-size: 16px;
+  color: var(--blanco);
+  background: var(--noche);
+  border: 2px solid var(--oro);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.otro .btn {
+  min-height: 44px;
+  font-size: 15px;
 }

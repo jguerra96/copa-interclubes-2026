@@ -18,7 +18,8 @@ Los resultados se guardan en una planilla de Google tuya. Si algo falla, se pued
 - Link: https://jguerra96.github.io/copa-interclubes-2026/arbitros.html
 - Escriben su nombre y el PIN una sola vez; el celular lo recuerda.
 - Conviene agregarla a la pantalla de inicio (Compartir > Agregar a inicio).
-- Eligen el cruce, tocan un partido, marcan **En juego** o tocan las casillas de los sets (el ganador se marca solo) y **Guardar**.
+- Eligen el cruce y tocan un partido. Arriba eligen los **jugadores** de cada equipo tocando sus nombres (salen de la nómina del club; si alguien no está o el club no tiene nómina cargada, **+ Otro** y lo escriben). Luego marcan **En juego** o tocan las casillas de los sets (el ganador se marca solo) y **Guardar**.
+- Se pueden guardar solo los jugadores antes de empezar: la página pública muestra "Próximo · 16:30 · Campos vs Pérez". En juego muestra "EN VIVO · Campos vs Pérez".
 - Si no hay señal, el resultado queda guardado en el celular y se envía solo cuando vuelve.
 - Al llegar a 7 puntos (desde cuartos) la página ofrece **Cerrar serie** o **Capitanes acordaron seguir**. En octavos y en la primera ronda de damas se juegan todos los partidos.
 - **Cerrar la serie a mano** sirve para W.O. u otros casos: se elige quién avanza.
@@ -37,5 +38,8 @@ Para probar sin la planilla: https://jguerra96.github.io/copa-interclubes-2026/a
 Un cruce aparece EN VIVO desde su hora de inicio (ver `js/config.js`) hasta que termina, o desde que el árbitro marca el inicio o un partido "En juego". Deja de estar en vivo cuando la serie se cierra, se juegan todos los partidos o alguien llega a 7 (2 en damas) sin partidos en juego, salvo acuerdo de capitanes.
 
 ## Si se cambia el código del script
+
+Si ya habías pegado una versión anterior del script: reemplaza todo el código por el nuevo, guarda y ejecuta **configurar** otra vez (no borra resultados ni cambia el PIN; agrega las columnas *Jugadores A* y *Jugadores B*). Después publica la nueva versión como se explica aquí abajo.
+
 
 Apps Script: **Implementar > Administrar implementaciones > (lápiz) > Versión: Nueva versión > Implementar**. Así la URL no cambia.
