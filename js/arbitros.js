@@ -9,6 +9,7 @@ const api = Torneo.api;
 const CLAVES = {
   pin: "copa2026-arb-pin",
   nombre: "copa2026-arb-nombre",
+  rol: "copa2026-arb-rol", // "arbitro" carga resultados; "director" carga jugadores
   pendientes: "copa2026-arb-pendientes",
 };
 
@@ -39,6 +40,8 @@ function guardar(clave, valor) {
 }
 
 let pendientes = leer(CLAVES.pendientes, []);
+
+const esDirector = () => leer(CLAVES.rol, "arbitro") === "director";
 
 // ---------- Utilidades ----------
 
@@ -86,13 +89,14 @@ function escribirMarcador(sets, wo, ret) {
 
 // ---------- Estado: servidor + cambios aún no enviados ----------
 
+// Un resultado no toca los jugadores, y los jugadores no tocan el resultado
 function aplicar(estado, d) {
-  if (d.accion === "partido") {
+  if (d.accion === "partido" || d.accion === "jugadores") {
     estado.partidos[d.cruce] = { ...(estado.partidos[d.cruce] || {}) };
-    estado.partidos[d.cruce][d.partido] = {
-      estado: d.estado, ganador: d.ganador || "", marcador: d.marcador || "",
-      jugadoresA: d.jugadoresA || "", jugadoresB: d.jugadoresB || "", pendiente: true,
-    };
+    const antes = estado.partidos[d.cruce][d.partido] || { estado: "por jugar" };
+    estado.partidos[d.cruce][d.partido] = d.accion === "partido"
+      ? { ...antes, estado: d.estado, ganador: d.ganador || "", marcador: d.marcador || "", pendiente: true }
+      : { ...antes, jugadoresA: d.jugadoresA || "", jugadoresB: d.jugadoresB || "", inicio: d.inicio || "", pendiente: true };
   } else if (d.accion === "serie") {
     estado.series[d.cruce] = { estado: d.estado, ganador: d.ganador || "", acuerdo: !!d.acuerdo, pendiente: true };
   }
@@ -115,7 +119,7 @@ function buscarCruce(id) {
 // ---------- Envío con reintentos ----------
 
 function encolar(cuerpo) {
-  const clave = cuerpo.accion === "partido" ? `${cuerpo.cruce}|${cuerpo.partido}` : `${cuerpo.cruce}|serie`;
+  const clave = cuerpo.accion === "serie" ? `${cuerpo.cruce}|serie` : `${cuerpo.cruce}|${cuerpo.partido}|${cuerpo.accion}`;
   pendientes = pendientes.filter((p) => p.clave !== clave);
   pendientes.push({ clave, cuerpo: { ...cuerpo, pin: leer(CLAVES.pin, ""), por: leer(CLAVES.nombre, "") } });
   guardar(CLAVES.pendientes, pendientes);
@@ -161,7 +165,11 @@ async function enviar() {
 async function actualizar() {
   if (!leer(CLAVES.pin, "") || document.hidden) return;
   try {
-    const r = await api.estado();
+    const r = await api.estado(leer(CLAVES.pin, ""));
+    if (r && r.ok === false && /pin/i.test(r.error || "")) {
+      salir("El PIN cambió. Ingrésalo de nuevo.");
+      return;
+    }
     if (r && r.ok !== false) {
       vivo = r;
       ultimaSync = Date.now();
@@ -207,6 +215,7 @@ function chipEstado(c) {
 function pintarLista() {
   const nombre = leer(CLAVES.nombre, "");
   $("hola").textContent = nombre ? `Hola, ${nombre.split(" ")[0]}` : "Cruces";
+  $("rolBarra").textContent = esDirector() ? "Director · jugadores" : "Árbitros · resultados";
 
   const lista = cruces()
     .filter((c) => c.inicio)
@@ -288,6 +297,17 @@ function pintarCruce() {
   } else if (s.estado !== "en juego" && !c.jugados && !c.enJuego) {
     acc = `<button class="btn grande" data-serie="iniciar"><span class="punto"></span>Marcar inicio de la serie</button>`;
   }
+  if (esDirector()) {
+    // El director no maneja la serie: ve cuántos partidos tienen jugadores
+    const lista = Torneo.partidosDe(c.rama);
+    const listos = lista.filter((p) => {
+      const x = c.partidos[p.id] || {};
+      return x.jugadoresA && x.jugadoresB;
+    }).length;
+    const pub = horaPublicacion(c);
+    acc = `<div class="banda${listos === lista.length ? " ok" : ""}"><b>Jugadores cargados: ${listos} de ${lista.length}</b>
+      <span>${pub ? `Se muestran en la página desde las ${HORA(pub)}.` : ""} Toca el primer partido y usa "Siguiente" para cargar la llave completa.</span></div>`;
+  }
   $("serieAcciones").innerHTML = acc;
 
   // Partidos por categoría
@@ -306,14 +326,17 @@ function pintarCruce() {
           <div class="pt-cab"><b>${escapar(p.tipo)}</b><small>${Torneo.horaTurno(c.id, p.turno)}</small>${etiqueta}${r.pendiente ? '<span class="pend">enviando</span>' : ""}</div>
           <div class="lado${r.ganador === c.a ? " g" : ""}"><span class="n"><span class="club">${escapar(corto(c.a))}</span>${r.jugadoresA ? `<em>${escapar(r.jugadoresA)}</em>` : ""}</span><span class="s">${sets.a}</span></div>
           <div class="lado${r.ganador === c.b ? " g" : ""}"><span class="n"><span class="club">${escapar(corto(c.b))}</span>${r.jugadoresB ? `<em>${escapar(r.jugadoresB)}</em>` : ""}</span><span class="s">${sets.b}</span></div>
-          ${est ? "" : '<div class="cargar">Toca para cargar</div>'}
+          ${esDirector()
+            ? (r.jugadoresA && r.jugadoresB ? "" : '<div class="cargar">Toca para cargar jugadores</div>')
+            : est ? "" : '<div class="cargar">Toca para cargar</div>'}
         </button>`;
     }
     html += "</div>";
   }
   $("partidosCruce").innerHTML = html;
-  $("regla").textContent = c.regla.texto;
-  $("cerrarManual").hidden = s.estado === "cerrada";
+  const pub = horaPublicacion(c);
+  $("regla").textContent = c.regla.texto + (pub && new Date() < pub ? ` Los jugadores se publican a las ${HORA(pub)}.` : "");
+  $("cerrarManual").hidden = s.estado === "cerrada" || esDirector();
 }
 
 // ---------- Hoja inferior ----------
@@ -368,6 +391,19 @@ function ganadorPorSets() {
   return "";
 }
 
+// Hora en que la página pública empieza a mostrar los jugadores de la llave
+function horaPublicacion(c) {
+  if (!c.inicio) return null;
+  const minutos = vivo.minutosJugadores === undefined ? 15 : Number(vivo.minutosJugadores);
+  return new Date(c.inicio.getTime() - minutos * 60000);
+}
+
+function textoPublicacion(c) {
+  const h = horaPublicacion(c);
+  if (!h || new Date() >= h) return "ya se ven en la página";
+  return `en la página desde las ${HORA(h)}`;
+}
+
 // Cuántos jugadores por lado: 2 en dobles, 1 en singles
 function cupo() {
   return ed.p.tipo === "Dobles" ? 2 : 1;
@@ -404,7 +440,36 @@ function elegirJugador(lado, nombre) {
   }
 }
 
+// Para el árbitro: los jugadores que cargó el director, solo para leer
+function lineaJugadores() {
+  const { c } = ed;
+  const a = ed.jug.a.join(" / ");
+  const b = ed.jug.b.join(" / ");
+  if (!a && !b) return '<p class="jlinea vacia">Jugadores: los carga el director.</p>';
+  return `<p class="jlinea"><b>${escapar(a || corto(c.a))}</b><i>vs</i><b>${escapar(b || corto(c.b))}</b></p>`;
+}
+
+// Para el director: solo jugadores, con "Guardar y siguiente" para cargar la llave entera
+function pintarEditorJugadores() {
+  const { c, p } = ed;
+  const titulo = c.rama === "damas" ? p.tipo : `${p.cat} · ${p.tipo}`;
+  const lista = Torneo.partidosDe(c.rama);
+  const n = lista.findIndex((x) => x.id === p.id);
+  abrirHoja(`
+    <div class="h-cab"><div><small>${escapar(c.a)} vs ${escapar(c.b)} · ${n + 1} de ${lista.length}</small><h2>${escapar(titulo)}</h2></div>
+      <span class="hora">${Torneo.horaTurno(c.id, p.turno)}</span></div>
+    <div class="et">Jugadores <span>${escapar(textoPublicacion(c))}</span></div>
+    <div class="jugadores">${jugadoresHtml("a")}${jugadoresHtml("b")}</div>
+    <p class="error" id="edError"></p>
+    <div class="h-pie tres">
+      <button class="btn sec" data-h="cancelar">Cancelar</button>
+      <button class="btn sec" data-h="guardarjug">Guardar</button>
+      ${n < lista.length - 1 ? '<button class="btn" data-h="guardarsig">Siguiente ›</button>' : '<button class="btn" data-h="guardarjug">Listo</button>'}
+    </div>`);
+}
+
 function pintarEditor() {
+  if (esDirector()) return pintarEditorJugadores();
   const { c, p } = ed;
   const titulo = c.rama === "damas" ? p.tipo : `${p.cat} · ${p.tipo}`;
   const estados = [["por jugar", "Por jugar"], ["en juego", "En juego"], ["terminado", "Terminado"]];
@@ -427,8 +492,7 @@ function pintarEditor() {
     <div class="h-cab"><div><small>${escapar(c.a)} vs ${escapar(c.b)}</small><h2>${escapar(titulo)}</h2></div>
       <span class="hora">${Torneo.horaTurno(c.id, p.turno)}</span></div>
 
-    <div class="et">Jugadores <span>toca sus nombres</span></div>
-    <div class="jugadores">${jugadoresHtml("a")}${jugadoresHtml("b")}</div>
+    ${lineaJugadores()}
 
     <div class="et">Estado</div>
     <div class="seg3">${estados.map(([v, t]) => `<button data-estado="${v}" class="${ed.estado === v ? "on " + v.replace(" ", "") : ""}">${t}</button>`).join("")}</div>
@@ -526,11 +590,31 @@ function tocarEditor(e) {
       estado: ed.estado,
       ganador: ed.estado === "terminado" ? ed.ganador : "",
       marcador: escribirMarcador(ed.sets, ed.wo, ed.ret),
-      jugadoresA: ed.jug.a.join(" / "),
-      jugadoresB: ed.jug.b.join(" / "),
+      inicio: c.inicio ? c.inicio.toISOString() : "",
     });
     ed = null;
     cerrarHoja();
+    return;
+  } else if (b.dataset.h === "guardarjug" || b.dataset.h === "guardarsig") {
+    encolar({
+      accion: "jugadores",
+      cruce: c.id,
+      partido: ed.p.id,
+      a: c.a,
+      b: c.b,
+      jugadoresA: ed.jug.a.join(" / "),
+      jugadoresB: ed.jug.b.join(" / "),
+      inicio: c.inicio ? c.inicio.toISOString() : "",
+    });
+    const lista = Torneo.partidosDe(c.rama);
+    const n = lista.findIndex((x) => x.id === ed.p.id);
+    if (b.dataset.h === "guardarsig" && lista[n + 1]) {
+      editarPartido(lista[n + 1].id);
+      $("hoja").scrollTop = 0;
+    } else {
+      ed = null;
+      cerrarHoja();
+    }
     return;
   } else {
     return;
@@ -605,6 +689,7 @@ async function entrar() {
     const r = await api.enviar({ accion: "verificar", pin: pinTecleado });
     if (!r.ok) throw new Error(r.error || "PIN incorrecto");
     guardar(CLAVES.pin, pinTecleado);
+    guardar(CLAVES.rol, r.rol || "arbitro");
     guardar(CLAVES.nombre, $("nombre").value.trim());
     pinTecleado = "";
     iniciarSesion();
@@ -713,11 +798,11 @@ $("nombre").value = leer(CLAVES.nombre, "");
 pintarPin();
 
 if (!api.activa()) {
-  $("loginAviso").innerHTML = 'Todavía no está conectada la planilla de resultados. Para probar, abre <a href="?demo">la versión de prueba</a> (PIN 2026).';
+  $("loginAviso").innerHTML = 'Todavía no está conectada la planilla de resultados. Para probar, abre <a href="?demo">la versión de prueba</a> (PIN 2026 árbitros, 2027 director).';
 }
 if (api.demo) {
   document.body.classList.add("demo");
-  $("loginAviso").textContent = "Versión de prueba: los resultados quedan solo en este celular. PIN 2026.";
+  $("loginAviso").textContent = "Versión de prueba: lo que cargues queda solo en este celular. PIN 2026 árbitros, 2027 director.";
 }
 
 fetch("datos.json", { cache: "no-store" })

@@ -1009,3 +1009,37 @@ body.demo::after {
   min-height: 44px;
   font-size: 15px;
 }
+
+.jlinea {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin: 0 0 14px;
+  font-size: 16px;
+}
+
+.jlinea i {
+  font-style: normal;
+  font-family: var(--cond);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--tenue);
+}
+
+.jlinea.vacia {
+  color: var(--tenue);
+  font-size: 14px;
+}
+
+.h-pie.tres {
+  grid-template-columns: 1fr 1fr 1.4fr;
+}
+
+.h-pie.tres .btn {
+  font-size: 16px;
+  padding: 0 10px;
+  white-space: nowrap;
+}

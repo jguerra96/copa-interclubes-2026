@@ -163,15 +163,18 @@ const Torneo = (() => {
   }
 
   function demoEnviar(d) {
-    if (String(d.pin) !== "2026") return { ok: false, error: "PIN incorrecto (en la demo es 2026)" };
+    const rol = String(d.pin) === "2027" ? "director" : String(d.pin) === "2026" ? "arbitro" : "";
+    if (!rol) return { ok: false, error: "PIN incorrecto (en la demo: 2026 árbitros, 2027 director)" };
+    if (d.accion === "verificar") return { ok: true, rol };
     const est = demoLeer();
     const ahora = new Date().toISOString();
-    if (d.accion === "partido") {
+    if (d.accion === "partido" || d.accion === "jugadores") {
+      if (d.accion === "jugadores" && rol !== "director") return { ok: false, error: "Solo el director carga los jugadores" };
       est.partidos[d.cruce] = est.partidos[d.cruce] || {};
-      est.partidos[d.cruce][d.partido] = {
-        estado: d.estado, ganador: d.ganador || "", marcador: d.marcador || "",
-        jugadoresA: d.jugadoresA || "", jugadoresB: d.jugadoresB || "", t: ahora, por: d.por || "",
-      };
+      const antes = est.partidos[d.cruce][d.partido] || { estado: "por jugar" };
+      est.partidos[d.cruce][d.partido] = d.accion === "partido"
+        ? { ...antes, estado: d.estado, ganador: d.ganador || "", marcador: d.marcador || "", inicio: antes.inicio || d.inicio || "", t: ahora, por: d.por || "" }
+        : { ...antes, jugadoresA: d.jugadoresA || "", jugadoresB: d.jugadoresB || "", inicio: d.inicio || "", t: ahora, por: d.por || "" };
     } else if (d.accion === "serie") {
       est.series[d.cruce] = { estado: d.estado, ganador: d.ganador || "", acuerdo: !!d.acuerdo, t: ahora, por: d.por || "" };
     }
@@ -180,12 +183,35 @@ const Torneo = (() => {
     return { ok: true, estado: est };
   }
 
+  // Igual que publico() en Codigo.gs: oculta jugadores hasta X minutos antes de la llave
+  function ocultarJugadores(estado, minutos) {
+    const copia = JSON.parse(JSON.stringify(estado));
+    const ahora = Date.now();
+    for (const cruce of Object.values(copia.partidos || {})) {
+      for (const p of Object.values(cruce)) {
+        const inicio = Date.parse(p.inicio);
+        const empezo = p.estado === "en juego" || p.estado === "terminado";
+        if (!empezo && !isNaN(inicio) && ahora < inicio - minutos * 60000) {
+          p.jugadoresA = "";
+          p.jugadoresB = "";
+        }
+      }
+    }
+    return copia;
+  }
+
   const api = {
     demo: DEMO,
     activa: () => DEMO || !!config().api,
 
-    async estado() {
-      if (DEMO) return { ok: true, ...demoLeer() };
+    // Sin PIN (página pública) los jugadores llegan ocultos hasta su hora;
+    // con PIN (árbitros) llega todo.
+    async estado(pin) {
+      if (DEMO) {
+        const est = { ok: true, minutosJugadores: 15, ...demoLeer() };
+        return pin ? est : ocultarJugadores(est, 15);
+      }
+      if (pin) return this.enviar({ accion: "estado", pin });
       const r = await fetch(`${config().api}?accion=estado&t=${Date.now()}`, { cache: "no-store" });
       return r.json();
     },

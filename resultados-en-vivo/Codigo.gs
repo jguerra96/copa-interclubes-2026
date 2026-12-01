@@ -2,7 +2,10 @@
  * Copa Interclubes 2026 · API de resultados en vivo
  *
  * Va pegado en la planilla de resultados (Extensiones > Apps Script).
- * - La página de árbitros envía cada resultado aquí (con PIN).
+ * - Los árbitros envían cada resultado (PIN en Config!B1) y el director
+ *   los jugadores de cada partido (PIN en Config!B4).
+ * - Los jugadores se muestran en la página pública desde X minutos antes de la
+ *   llave (Config!B2, 15 por defecto).
  * - La página pública lee el estado cada pocos segundos.
  * - Todo queda en las hojas "Partidos" y "Series", que se pueden corregir a mano.
  *
@@ -10,7 +13,7 @@
  */
 
 const HOJAS = {
-  partidos: ["Cruce", "Partido", "Equipo A", "Equipo B", "Estado", "Ganador", "Marcador", "Actualizado", "Por", "Jugadores A", "Jugadores B"],
+  partidos: ["Cruce", "Partido", "Equipo A", "Equipo B", "Estado", "Ganador", "Marcador", "Actualizado", "Por", "Jugadores A", "Jugadores B", "Inicio cruce"],
   series: ["Cruce", "Equipo A", "Equipo B", "Estado", "Ganador", "Acuerdo capitanes", "Actualizado", "Por"],
   registro: ["Fecha", "Por", "Acción", "Cruce", "Detalle"],
 };
@@ -36,7 +39,15 @@ function configurar() {
     config = libro.insertSheet("Config");
     config.getRange("A1:B1").setValues([["PIN árbitros", "2026"]]);
     config.getRange("A1").setFontWeight("bold");
-    config.getRange("A3").setValue("Cambia el PIN en B1. Los árbitros lo escriben una sola vez en su celular.");
+    config.getRange("A3").setValue("B1: PIN de los árbitros (cargan resultados). B4: PIN del director (carga los jugadores). Cada uno lo escribe una sola vez en su celular.");
+  }
+  if (!texto(config.getRange("A4").getValue())) {
+    config.getRange("A4:B4").setValues([["PIN director", "2027"]]);
+    config.getRange("A4").setFontWeight("bold");
+  }
+  if (!texto(config.getRange("A2").getValue())) {
+    config.getRange("A2:B2").setValues([["Minutos antes de la llave para mostrar jugadores", 15]]);
+    config.getRange("A2").setFontWeight("bold");
   }
   const sobra = libro.getSheetByName("Hoja 1") || libro.getSheetByName("Sheet1");
   if (sobra && libro.getSheets().length > 1) libro.deleteSheet(sobra);
@@ -44,8 +55,9 @@ function configurar() {
 
 // ---------- Web ----------
 
+// Lectura pública: los jugadores se ocultan hasta X minutos antes de la llave
 function doGet() {
-  return json(leerEstado(false));
+  return json(publico(leerEstado(false)));
 }
 
 function doPost(e) {
@@ -56,11 +68,13 @@ function doPost(e) {
     return json({ ok: false, error: "Datos inválidos" });
   }
 
-  if (!pinValido(d.pin)) {
+  const rol = rolDelPin(d.pin);
+  if (!rol) {
     Utilities.sleep(1500); // frena a quien intente adivinar el PIN
     return json({ ok: false, error: "PIN incorrecto" });
   }
-  if (d.accion === "verificar") return json({ ok: true });
+  if (d.accion === "verificar") return json({ ok: true, rol: rol });
+  if (d.accion === "estado") return json(leerEstado(false)); // árbitros: todo, con nombres
 
   const candado = LockService.getScriptLock();
   candado.waitLock(20000);
@@ -68,12 +82,22 @@ function doPost(e) {
     const ahora = new Date();
     const por = texto(d.por);
     if (d.accion === "partido") {
+      // Resultado (árbitros y director). No toca los jugadores.
       if (!d.cruce || !d.partido) return json({ ok: false, error: "Falta el partido" });
-      guardarFila("Partidos", [d.cruce, d.partido], [
+      guardarFila("Partidos", [d.cruce, d.partido], (antes) => [
         d.cruce, d.partido, texto(d.a), texto(d.b), texto(d.estado) || "por jugar",
-        texto(d.ganador), texto(d.marcador), ahora, por, texto(d.jugadoresA), texto(d.jugadoresB),
+        texto(d.ganador), texto(d.marcador), ahora, por, antes[9] || "", antes[10] || "", antes[11] || texto(d.inicio),
       ]);
       registrar(ahora, por, "Partido " + d.partido, d.cruce, [d.estado, d.ganador, d.marcador].filter(String).join(" · "));
+    } else if (d.accion === "jugadores") {
+      // Jugadores (solo el director). No toca el resultado.
+      if (rol !== "director") return json({ ok: false, error: "Solo el director carga los jugadores" });
+      if (!d.cruce || !d.partido) return json({ ok: false, error: "Falta el partido" });
+      guardarFila("Partidos", [d.cruce, d.partido], (antes) => [
+        d.cruce, d.partido, texto(d.a), texto(d.b), antes[4] || "por jugar",
+        antes[5] || "", antes[6] || "", ahora, por, texto(d.jugadoresA), texto(d.jugadoresB), texto(d.inicio),
+      ]);
+      registrar(ahora, por, "Jugadores " + d.partido, d.cruce, [d.jugadoresA, d.jugadoresB].join(" vs "));
     } else if (d.accion === "serie") {
       if (!d.cruce) return json({ ok: false, error: "Falta el cruce" });
       guardarFila("Series", [d.cruce], [
@@ -99,7 +123,9 @@ function leerEstado(forzar) {
     const guardado = cache.get("estado");
     if (guardado) return JSON.parse(guardado);
   }
-  const estado = { ok: true, actualizado: new Date().toISOString(), series: {}, partidos: {} };
+  const estado = {
+    ok: true, actualizado: new Date().toISOString(), minutosJugadores: minutosJugadores(), series: {}, partidos: {},
+  };
 
   filas("Partidos").forEach((f) => {
     const cruce = texto(f[0]);
@@ -114,6 +140,7 @@ function leerEstado(forzar) {
       por: texto(f[8]),
       jugadoresA: texto(f[9]),
       jugadoresB: texto(f[10]),
+      inicio: fecha(f[11]),
     };
   });
 
@@ -141,18 +168,21 @@ function filas(nombre) {
   return hoja.getRange(2, 1, hoja.getLastRow() - 1, hoja.getLastColumn()).getValues();
 }
 
-// Reemplaza la fila cuyas primeras columnas coinciden con "claves"; si no existe, la agrega
+// Reemplaza la fila cuyas primeras columnas coinciden con "claves"; si no existe, la agrega.
+// "valores" puede ser una función que recibe la fila anterior (o []) y devuelve la nueva.
 function guardarFila(nombre, claves, valores) {
   const hoja = SpreadsheetApp.getActive().getSheetByName(nombre);
   if (!hoja) throw new Error('Falta la hoja "' + nombre + '". Ejecuta configurar().');
   const datos = filas(nombre);
+  const armar = (antes) => (typeof valores === "function" ? valores(antes) : valores);
   for (let i = 0; i < datos.length; i++) {
     if (claves.every((c, j) => texto(datos[i][j]) === texto(c))) {
-      hoja.getRange(i + 2, 1, 1, valores.length).setValues([valores]);
+      const nueva = armar(datos[i]);
+      hoja.getRange(i + 2, 1, 1, nueva.length).setValues([nueva]);
       return;
     }
   }
-  hoja.appendRow(valores);
+  hoja.appendRow(armar([]));
 }
 
 function registrar(fechaHora, por, accion, cruce, detalle) {
@@ -160,10 +190,40 @@ function registrar(fechaHora, por, accion, cruce, detalle) {
   if (hoja) hoja.appendRow([fechaHora, por, accion, cruce, detalle]);
 }
 
-function pinValido(pin) {
+// Copia del estado sin los nombres de partidos que aún no se deben mostrar
+function publico(estado) {
+  const copia = JSON.parse(JSON.stringify(estado));
+  const ahora = Date.now();
+  const margen = (copia.minutosJugadores || 0) * 60000;
+  Object.keys(copia.partidos).forEach((cruce) => {
+    Object.keys(copia.partidos[cruce]).forEach((id) => {
+      const p = copia.partidos[cruce][id];
+      const inicio = Date.parse(p.inicio);
+      const empezo = p.estado === "en juego" || p.estado === "terminado";
+      if (!empezo && !isNaN(inicio) && ahora < inicio - margen) {
+        p.jugadoresA = "";
+        p.jugadoresB = "";
+      }
+    });
+  });
+  return copia;
+}
+
+function minutosJugadores() {
   const hoja = SpreadsheetApp.getActive().getSheetByName("Config");
-  const correcto = hoja ? texto(hoja.getRange("B1").getValue()) : "";
-  return !!correcto && texto(pin) === correcto;
+  const n = hoja ? Number(hoja.getRange("B2").getValue()) : NaN;
+  return isNaN(n) || texto(hoja.getRange("B2").getValue()) === "" ? 15 : n;
+}
+
+// "director" (B4), "arbitro" (B1) o "" si el PIN no corresponde
+function rolDelPin(pin) {
+  const hoja = SpreadsheetApp.getActive().getSheetByName("Config");
+  if (!hoja || !texto(pin)) return "";
+  const director = texto(hoja.getRange("B4").getValue());
+  const arbitro = texto(hoja.getRange("B1").getValue());
+  if (director && texto(pin) === director) return "director";
+  if (arbitro && texto(pin) === arbitro) return "arbitro";
+  return "";
 }
 
 function texto(v) {
