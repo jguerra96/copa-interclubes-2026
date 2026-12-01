@@ -2,7 +2,7 @@
   "actualizado": "2026-11-30T22:40:00-03:00",
   "mostrarCanchas": false,
   "mostrarLlegada": false,
-  "aviso": "Cambio de horario: Stade Français vs Club de Golf Los Leones pasa al sábado 5 a las 13:30, y La Reina vs Stadio Italiano al viernes 4 a las 17:00. Las canchas se informan más adelante.",
+  "aviso": "Cambio de horario: Stade Français vs Club de Golf Los Leones pasa al sábado 5 a las 13:30, y La Reina vs Stadio Italiano al viernes 4 a las 17:00. Damas: Stade Français avanza a semifinal por W.O. Las canchas se informan más adelante.",
   "clubes": {
     "varones": [
       "Stade Français",
@@ -104,7 +104,7 @@
         ],
         [
           "",
-          "",
+          "Stade Français",
           "",
           ""
         ],
@@ -117,7 +117,12 @@
         ]
       ],
       "resultados": [
-        [],
+        [
+          "",
+          "W.O.",
+          "",
+          ""
+        ],
         [],
         []
       ]
@@ -280,11 +285,6 @@
         },
         {
           "hora": "9:00",
-          "texto": "Damas · 1ª ronda: Stade Français vs Estadio Israelita",
-          "lugar": "Cancha 5"
-        },
-        {
-          "hora": "9:00",
           "texto": "Damas · 1ª ronda: Stadio Italiano vs Club Palestino",
           "lugar": "Cancha 7"
         },
@@ -321,7 +321,7 @@
         },
         {
           "hora": "11:00",
-          "texto": "Damas · Semifinal: ganadora Italiano / Palestino vs ganadora Stade / Israelita",
+          "texto": "Damas · Semifinal: ganadora Italiano / Palestino vs Stade Français",
           "lugar": "Cancha 5"
         },
         {
