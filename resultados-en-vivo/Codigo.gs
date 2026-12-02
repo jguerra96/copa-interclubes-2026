@@ -2,8 +2,8 @@
  * Copa Interclubes 2026 · API de resultados en vivo
  *
  * Va pegado en la planilla de resultados (Extensiones > Apps Script).
- * - Los árbitros envían cada resultado (PIN en Config!B1) y el director
- *   los jugadores de cada partido (PIN en Config!B4).
+ * - Árbitros (PIN en Config!B1) y director (PIN en Config!B4) envían los
+ *   jugadores y el resultado de cada partido.
  * - Los jugadores se muestran en la página pública desde X minutos antes de la
  *   llave (Config!B2, 15 por defecto).
  * - La página pública lee el estado cada pocos segundos.
@@ -39,7 +39,7 @@ function configurar() {
     config = libro.insertSheet("Config");
     config.getRange("A1:B1").setValues([["PIN árbitros", "2026"]]);
     config.getRange("A1").setFontWeight("bold");
-    config.getRange("A3").setValue("B1: PIN de los árbitros (cargan resultados). B4: PIN del director (carga los jugadores). Cada uno lo escribe una sola vez en su celular.");
+    config.getRange("A3").setValue("B1: PIN de los árbitros. B4: PIN del director. Ambos cargan jugadores y resultados; el PIN queda en el Registro. Cada uno lo escribe una sola vez en su celular.");
   }
   if (!texto(config.getRange("A4").getValue())) {
     config.getRange("A4:B4").setValues([["PIN director", "2027"]]);
@@ -80,7 +80,7 @@ function doPost(e) {
   candado.waitLock(20000);
   try {
     const ahora = new Date();
-    const por = texto(d.por);
+    const por = texto(d.por) + (rol === "director" ? " (director)" : "");
     if (d.accion === "partido") {
       // Resultado (árbitros y director). No toca los jugadores.
       if (!d.cruce || !d.partido) return json({ ok: false, error: "Falta el partido" });
@@ -90,8 +90,7 @@ function doPost(e) {
       ]);
       registrar(ahora, por, "Partido " + d.partido, d.cruce, [d.estado, d.ganador, d.marcador].filter(String).join(" · "));
     } else if (d.accion === "jugadores") {
-      // Jugadores (solo el director). No toca el resultado.
-      if (rol !== "director") return json({ ok: false, error: "Solo el director carga los jugadores" });
+      // Jugadores (árbitros y director). No toca el resultado.
       if (!d.cruce || !d.partido) return json({ ok: false, error: "Falta el partido" });
       guardarFila("Partidos", [d.cruce, d.partido], (antes) => [
         d.cruce, d.partido, texto(d.a), texto(d.b), antes[4] || "por jugar",

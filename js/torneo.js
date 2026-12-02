@@ -169,7 +169,6 @@ const Torneo = (() => {
     const est = demoLeer();
     const ahora = new Date().toISOString();
     if (d.accion === "partido" || d.accion === "jugadores") {
-      if (d.accion === "jugadores" && rol !== "director") return { ok: false, error: "Solo el director carga los jugadores" };
       est.partidos[d.cruce] = est.partidos[d.cruce] || {};
       const antes = est.partidos[d.cruce][d.partido] || { estado: "por jugar" };
       est.partidos[d.cruce][d.partido] = d.accion === "partido"
@@ -231,12 +230,27 @@ const Torneo = (() => {
     },
   };
 
-  // Nómina de un club para una categoría (para elegir jugadores)
+  // Jugadores inscritos de un club que pueden jugar un partido de la categoría "cat".
+  // Primero los de esa categoría; después los de categorías mayores, que pueden
+  // bajar (un 45+ puede jugar en 35+ y Abierto). Cada uno: { nombre, cat, propio }.
+  const ORDEN_CAT = ["Abierto", "35+", "45+", "55+", "65+"];
+
   function nomina(datos, club, rama, cat) {
     const n = ((datos.nominas || {})[club] || {})[rama] || [];
-    if (rama === "damas") return n.flatMap((c) => c.jugadores || []);
-    const c = n.find((x) => x.categoria === cat);
-    return c ? c.jugadores || [] : [];
+    if (rama === "damas") {
+      return n.flatMap((c) => (c.jugadores || []).map((nombre) => ({ nombre, cat: c.categoria, propio: true })));
+    }
+    const desde = ORDEN_CAT.indexOf(cat);
+    const lista = [];
+    for (const c of n) {
+      const i = ORDEN_CAT.indexOf(c.categoria);
+      if (i < desde) continue;
+      for (const nombre of c.jugadores || []) lista.push({ nombre, cat: c.categoria, propio: i === desde });
+    }
+    lista.sort((x, y) => Number(y.propio) - Number(x.propio) || ORDEN_CAT.indexOf(x.cat) - ORDEN_CAT.indexOf(y.cat));
+    // Un mismo nombre una sola vez (el de su categoría más baja)
+    const vistos = new Set();
+    return lista.filter((x) => !vistos.has(x.nombre) && vistos.add(x.nombre));
   }
 
   return { nomina, partidosDe, regla, idCruce, inicioDe, horaTurno, armarCuadro, todosLosCruces, NOMBRE_RONDA, api, contar };

@@ -10,8 +10,9 @@ Los resultados se guardan en una planilla de Google tuya. Si algo falla, se pued
 2. En la planilla: menú **Extensiones > Apps Script**. Borra lo que aparece y pega todo el contenido de `Codigo.gs`. Guarda (ícono de disquete).
 3. Arriba, en la lista de funciones, elige **configurar** y aprieta **Ejecutar**. Google pide permiso: elige tu cuenta, luego **Configuración avanzada > Ir a … (no seguro)** y **Permitir**. Es normal: el script es tuyo.
 4. Vuelve a la planilla. Aparecen las hojas *Partidos*, *Series*, *Registro* y *Config*. En **Config**:
-   - **B1**: PIN de los árbitros, que cargan resultados (por defecto 2026). Lo comparten los dos árbitros.
-   - **B4**: PIN del director, que carga los jugadores (por defecto 2027). Solo para Eliseo.
+   - **B1**: PIN de los árbitros (por defecto 2026). Lo comparten los dos árbitros.
+   - **B4**: PIN del director (por defecto 2027). Solo para Eliseo.
+   Los dos PIN pueden cargar jugadores y resultados; en la hoja *Registro* queda quién hizo cada cambio.
    - **B2**: minutos antes de la llave en que la página pública empieza a mostrar los jugadores (por defecto 15; pon 30 si decides eso).
    Usa PIN de 4 a 6 números, distintos entre sí.
 5. En Apps Script: **Implementar > Nueva implementación**. Tipo: **Aplicación web**. *Ejecutar como*: **Yo**. *Quién tiene acceso*: **Cualquier persona**. Aprieta **Implementar** y copia la URL que termina en `/exec`.
@@ -20,12 +21,12 @@ Los resultados se guardan en una planilla de Google tuya. Si algo falla, se pued
 ## Para los árbitros y el director
 
 - Link: https://jguerra96.github.io/copa-interclubes-2026/arbitros.html
-- Escriben su nombre y su PIN una sola vez; el celular lo recuerda. El PIN decide qué puede hacer cada uno.
-- **Director (Eliseo):** recibe de los capitanes los equipos de cada llave. Entra al cruce, toca el primer partido, elige los jugadores de cada club (salen de la nómina; **+ Otro** para escribir uno) y aprieta **Siguiente** para pasar al partido siguiente hasta completar la llave. Arriba ve "Jugadores cargados: 9 de 13" y desde qué hora se ven en la página.
+- Escriben su nombre y su PIN una sola vez; el celular lo recuerda.
+- Cada partido tiene dos pestañas: **Jugadores** y **Resultado**. Se abre en Jugadores mientras falten nombres.
+- **Jugadores:** se toca el nombre de cada uno. Aparecen primero los inscritos del club en la categoría del partido; con **Categorías mayores** se ven los que pueden bajar (un 45+ puede jugar en 35+ y Abierto). **+ Otro** sirve para alguien que no está en la nómina, siempre con nombre y apellido. **Siguiente** guarda y pasa al partido siguiente, para cargar la llave completa de una vez.
+- **Resultado:** **En juego** o las casillas de los sets (el ganador se marca solo) y **Guardar**.
+- Jugadores y resultado se guardan por separado, así que un árbitro y el director pueden cargar el mismo partido sin pisarse.
 - **Los nombres se publican solos** X minutos antes de la llave (Config!B2). Antes de esa hora la página pública no los recibe, ni siquiera escondidos. Si un partido empieza antes, se muestran al marcarlo En juego.
-- **Árbitros:** solo cargan resultados. Ven los jugadores que cargó el director, pero no los pueden cambiar.
-- Conviene agregarla a la pantalla de inicio (Compartir > Agregar a inicio).
-- El árbitro elige el cruce, toca un partido, marca **En juego** o toca las casillas de los sets (el ganador se marca solo) y **Guardar**.
 - En la página pública: "Próximo · 16:30 · Campos vs Pérez" (desde la hora de publicación), "EN VIVO · Campos vs Pérez" y, al terminar, el ganador destacado.
 - Si no hay señal, el resultado queda guardado en el celular y se envía solo cuando vuelve.
 - Al llegar a 7 puntos (desde cuartos) la página ofrece **Cerrar serie** o **Capitanes acordaron seguir**. En octavos y en la primera ronda de damas se juegan todos los partidos.

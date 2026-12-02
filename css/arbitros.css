@@ -1043,3 +1043,39 @@ body.demo::after {
   padding: 0 10px;
   white-space: nowrap;
 }
+
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 14px;
+  background: var(--noche);
+  border-radius: 10px;
+}
+
+.tabs button {
+  border: 0;
+  background: transparent;
+  border-radius: 8px;
+  min-height: 42px;
+  font-family: var(--cond);
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--tenue);
+}
+
+.tabs button.on {
+  background: var(--azul);
+  color: var(--blanco);
+}
+
+.jug small {
+  margin-left: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  opacity: .7;
+}

@@ -215,7 +215,7 @@ function chipEstado(c) {
 function pintarLista() {
   const nombre = leer(CLAVES.nombre, "");
   $("hola").textContent = nombre ? `Hola, ${nombre.split(" ")[0]}` : "Cruces";
-  $("rolBarra").textContent = esDirector() ? "Director · jugadores" : "Árbitros · resultados";
+  $("rolBarra").textContent = esDirector() ? "Director" : "Árbitros";
 
   const lista = cruces()
     .filter((c) => c.inicio)
@@ -297,16 +297,18 @@ function pintarCruce() {
   } else if (s.estado !== "en juego" && !c.jugados && !c.enJuego) {
     acc = `<button class="btn grande" data-serie="iniciar"><span class="punto"></span>Marcar inicio de la serie</button>`;
   }
-  if (esDirector()) {
-    // El director no maneja la serie: ve cuántos partidos tienen jugadores
+  {
+    // Cuántos partidos tienen jugadores cargados
     const lista = Torneo.partidosDe(c.rama);
     const listos = lista.filter((p) => {
       const x = c.partidos[p.id] || {};
       return x.jugadoresA && x.jugadoresB;
     }).length;
     const pub = horaPublicacion(c);
-    acc = `<div class="banda${listos === lista.length ? " ok" : ""}"><b>Jugadores cargados: ${listos} de ${lista.length}</b>
-      <span>${pub ? `Se muestran en la página desde las ${HORA(pub)}.` : ""} Toca el primer partido y usa "Siguiente" para cargar la llave completa.</span></div>`;
+    if (listos < lista.length && s.estado !== "cerrada") {
+      acc += `<div class="banda"><b>Jugadores cargados: ${listos} de ${lista.length}</b>
+        <span>${pub ? `Se muestran en la página desde las ${HORA(pub)}.` : ""} Toca un partido y usa "Siguiente" para cargar la llave completa.</span></div>`;
+    }
   }
   $("serieAcciones").innerHTML = acc;
 
@@ -326,9 +328,7 @@ function pintarCruce() {
           <div class="pt-cab"><b>${escapar(p.tipo)}</b><small>${Torneo.horaTurno(c.id, p.turno)}</small>${etiqueta}${r.pendiente ? '<span class="pend">enviando</span>' : ""}</div>
           <div class="lado${r.ganador === c.a ? " g" : ""}"><span class="n"><span class="club">${escapar(corto(c.a))}</span>${r.jugadoresA ? `<em>${escapar(r.jugadoresA)}</em>` : ""}</span><span class="s">${sets.a}</span></div>
           <div class="lado${r.ganador === c.b ? " g" : ""}"><span class="n"><span class="club">${escapar(corto(c.b))}</span>${r.jugadoresB ? `<em>${escapar(r.jugadoresB)}</em>` : ""}</span><span class="s">${sets.b}</span></div>
-          ${esDirector()
-            ? (r.jugadoresA && r.jugadoresB ? "" : '<div class="cargar">Toca para cargar jugadores</div>')
-            : est ? "" : '<div class="cargar">Toca para cargar</div>'}
+          ${est ? "" : `<div class="cargar">${r.jugadoresA && r.jugadoresB ? "Toca para cargar el resultado" : "Toca para cargar jugadores"}</div>`}
         </button>`;
     }
     html += "</div>";
@@ -336,7 +336,7 @@ function pintarCruce() {
   $("partidosCruce").innerHTML = html;
   const pub = horaPublicacion(c);
   $("regla").textContent = c.regla.texto + (pub && new Date() < pub ? ` Los jugadores se publican a las ${HORA(pub)}.` : "");
-  $("cerrarManual").hidden = s.estado === "cerrada" || esDirector();
+  $("cerrarManual").hidden = s.estado === "cerrada";
 }
 
 // ---------- Hoja inferior ----------
@@ -357,7 +357,7 @@ function cerrarHoja() {
 // Editor de un partido
 let ed = null;
 
-function editarPartido(pid) {
+function editarPartido(pid, pestana) {
   const c = buscarCruce(cruceAbierto);
   const p = Torneo.partidosDe(c.rama).find((x) => x.id === pid);
   const r = c.partidos[pid] || { estado: "por jugar" };
@@ -368,9 +368,48 @@ function editarPartido(pid) {
     c, p, estado: r.estado || "por jugar", ganador: r.ganador || "", sets, wo: m.wo, ret: m.ret, celda: null,
     jug: { a: lista(r.jugadoresA), b: lista(r.jugadoresB) },
     otro: "", // lado donde se está escribiendo un nombre que no está en la nómina
+    mas: { a: false, b: false }, // mostrar jugadores de categorías mayores
   };
+  // Se abre en "Jugadores" si aún faltan y el partido no empezó; si no, en "Resultado"
+  const faltan = !r.jugadoresA || !r.jugadoresB;
+  ed.tab = pestana || (faltan && (r.estado || "por jugar") === "por jugar" ? "jug" : "res");
+  ed.original = firma();
   ed.celda = primeraVacia();
   pintarEditor();
+}
+
+// Para saber qué cambió al guardar
+function firma() {
+  return {
+    jug: ed.jug.a.join(" / ") + "|" + ed.jug.b.join(" / "),
+    res: [ed.estado, ed.ganador, escribirMarcador(ed.sets, ed.wo, ed.ret)].join("|"),
+  };
+}
+
+function pestanas() {
+  return `<div class="tabs">
+    <button data-tab="jug" class="${ed.tab === "jug" ? "on" : ""}">Jugadores</button>
+    <button data-tab="res" class="${ed.tab === "res" ? "on" : ""}">Resultado</button>
+  </div>`;
+}
+
+// Guarda lo que cambió: jugadores y resultado van por separado para no pisarse
+function guardarEditor() {
+  const { c } = ed;
+  const ahora = firma();
+  const base = { cruce: c.id, partido: ed.p.id, a: c.a, b: c.b, inicio: c.inicio ? c.inicio.toISOString() : "" };
+  if (ahora.jug !== ed.original.jug) {
+    encolar({ ...base, accion: "jugadores", jugadoresA: ed.jug.a.join(" / "), jugadoresB: ed.jug.b.join(" / ") });
+  }
+  if (ahora.res !== ed.original.res) {
+    encolar({
+      ...base,
+      accion: "partido",
+      estado: ed.estado,
+      ganador: ed.estado === "terminado" ? ed.ganador : "",
+      marcador: escribirMarcador(ed.sets, ed.wo, ed.ret),
+    });
+  }
 }
 
 function primeraVacia() {
@@ -413,12 +452,23 @@ function jugadoresHtml(lado) {
   const club = lado === "a" ? ed.c.a : ed.c.b;
   const elegidos = ed.jug[lado];
   const nomina = Torneo.nomina(datos, club, ed.c.rama, ed.p.cat);
-  const nombres = [...new Set([...nomina, ...elegidos])];
-  const chips = nombres
-    .map((n) => `<button class="jug${elegidos.includes(n) ? " on" : ""}" data-jug="${lado}" data-nom="${escapar(n)}">${escapar(n)}</button>`)
-    .join("");
+  const chip = (n, cat) =>
+    `<button class="jug${elegidos.includes(n) ? " on" : ""}" data-jug="${lado}" data-nom="${escapar(n)}">${escapar(n)}${cat ? `<small>${escapar(cat)}</small>` : ""}</button>`;
+  const propios = nomina.filter((x) => x.propio);
+  const mayores = nomina.filter((x) => !x.propio);
+  const conocidos = new Set(nomina.map((x) => x.nombre));
+  // Mayores que ya están elegidos se muestran siempre arriba
+  const mayoresElegidos = mayores.filter((x) => elegidos.includes(x.nombre));
+  const escritos = elegidos.filter((n) => !conocidos.has(n));
+  let chips = [...propios.map((x) => chip(x.nombre)), ...mayoresElegidos.map((x) => chip(x.nombre, x.cat)), ...escritos.map((n) => chip(n))].join("");
+  const resto = mayores.filter((x) => !elegidos.includes(x.nombre));
+  if (resto.length) {
+    chips += ed.mas[lado]
+      ? resto.map((x) => chip(x.nombre, x.cat)).join("")
+      : `<button class="jug mas" data-mas="${lado}">Categorías mayores (${resto.length})</button>`;
+  }
   const otro = ed.otro === lado
-    ? `<div class="otro"><input id="otroNombre" type="text" placeholder="Nombre y apellido" maxlength="40" autocomplete="off">
+    ? `<div class="otro"><input id="otroNombre" type="text" placeholder="Nombre y apellido" maxlength="50" autocomplete="off">
         <button class="btn" data-otro-ok="${lado}">Agregar</button></div>`
     : `<button class="jug mas" data-otro="${lado}">+ Otro</button>`;
   const falta = nomina.length ? "" : '<small class="sin-nom">Sin nómina cargada: escribe el nombre.</small>';
@@ -440,16 +490,16 @@ function elegirJugador(lado, nombre) {
   }
 }
 
-// Para el árbitro: los jugadores que cargó el director, solo para leer
+// En la pestaña Resultado: quiénes juegan
 function lineaJugadores() {
   const { c } = ed;
   const a = ed.jug.a.join(" / ");
   const b = ed.jug.b.join(" / ");
-  if (!a && !b) return '<p class="jlinea vacia">Jugadores: los carga el director.</p>';
+  if (!a && !b) return '<p class="jlinea vacia">Aún sin jugadores: cárgalos en la pestaña Jugadores.</p>';
   return `<p class="jlinea"><b>${escapar(a || corto(c.a))}</b><i>vs</i><b>${escapar(b || corto(c.b))}</b></p>`;
 }
 
-// Para el director: solo jugadores, con "Guardar y siguiente" para cargar la llave entera
+// Pestaña Jugadores, con "Siguiente" para cargar la llave entera
 function pintarEditorJugadores() {
   const { c, p } = ed;
   const titulo = c.rama === "damas" ? p.tipo : `${p.cat} · ${p.tipo}`;
@@ -458,18 +508,19 @@ function pintarEditorJugadores() {
   abrirHoja(`
     <div class="h-cab"><div><small>${escapar(c.a)} vs ${escapar(c.b)} · ${n + 1} de ${lista.length}</small><h2>${escapar(titulo)}</h2></div>
       <span class="hora">${Torneo.horaTurno(c.id, p.turno)}</span></div>
+    ${pestanas()}
     <div class="et">Jugadores <span>${escapar(textoPublicacion(c))}</span></div>
     <div class="jugadores">${jugadoresHtml("a")}${jugadoresHtml("b")}</div>
     <p class="error" id="edError"></p>
     <div class="h-pie tres">
       <button class="btn sec" data-h="cancelar">Cancelar</button>
-      <button class="btn sec" data-h="guardarjug">Guardar</button>
-      ${n < lista.length - 1 ? '<button class="btn" data-h="guardarsig">Siguiente ›</button>' : '<button class="btn" data-h="guardarjug">Listo</button>'}
+      <button class="btn sec" data-h="guardar">Guardar</button>
+      ${n < lista.length - 1 ? '<button class="btn" data-h="guardarsig">Siguiente ›</button>' : '<button class="btn" data-h="guardar">Listo</button>'}
     </div>`);
 }
 
 function pintarEditor() {
-  if (esDirector()) return pintarEditorJugadores();
+  if (ed.tab === "jug") return pintarEditorJugadores();
   const { c, p } = ed;
   const titulo = c.rama === "damas" ? p.tipo : `${p.cat} · ${p.tipo}`;
   const estados = [["por jugar", "Por jugar"], ["en juego", "En juego"], ["terminado", "Terminado"]];
@@ -492,6 +543,7 @@ function pintarEditor() {
     <div class="h-cab"><div><small>${escapar(c.a)} vs ${escapar(c.b)}</small><h2>${escapar(titulo)}</h2></div>
       <span class="hora">${Torneo.horaTurno(c.id, p.turno)}</span></div>
 
+    ${pestanas()}
     ${lineaJugadores()}
 
     <div class="et">Estado</div>
@@ -527,7 +579,15 @@ function tocarEditor(e) {
   if (!b || !ed) return;
   const { c } = ed;
 
-  if (b.dataset.jug) {
+  if (b.dataset.tab) {
+    ed.tab = b.dataset.tab;
+    ed.otro = "";
+    pintarEditor();
+    $("hoja").scrollTop = 0;
+    return;
+  } else if (b.dataset.mas) {
+    ed.mas[b.dataset.mas] = true;
+  } else if (b.dataset.jug) {
     elegirJugador(b.dataset.jug, b.dataset.nom);
   } else if (b.dataset.otro) {
     ed.otro = b.dataset.otro;
@@ -536,7 +596,14 @@ function tocarEditor(e) {
     if (campo) campo.focus();
     return;
   } else if (b.dataset.otroOk) {
-    const nombre = ($("otroNombre").value || "").trim();
+    // Nombre y apellido completos, con mayúscula inicial
+    const nombre = ($("otroNombre").value || "").trim().replace(/\s+/g, " ")
+      .replace(/(^|\s)(\p{Ll})/gu, (m, esp, letra) => esp + letra.toUpperCase());
+    if (nombre && nombre.split(" ").length < 2) {
+      $("edError").textContent = "Escribe nombre y apellido.";
+      $("otroNombre").focus();
+      return;
+    }
     if (nombre) elegirJugador(b.dataset.otroOk, nombre);
     ed.otro = "";
   } else if (b.dataset.estado) {
@@ -576,40 +643,18 @@ function tocarEditor(e) {
     ed = null;
     cerrarHoja();
     return;
-  } else if (b.dataset.h === "guardar") {
+  } else if (b.dataset.h === "guardar" || b.dataset.h === "guardarsig") {
     if (ed.estado === "terminado" && !ed.ganador) {
+      ed.tab = "res";
+      pintarEditor();
       $("edError").textContent = "Elige quién ganó el partido.";
       return;
     }
-    encolar({
-      accion: "partido",
-      cruce: c.id,
-      partido: ed.p.id,
-      a: c.a,
-      b: c.b,
-      estado: ed.estado,
-      ganador: ed.estado === "terminado" ? ed.ganador : "",
-      marcador: escribirMarcador(ed.sets, ed.wo, ed.ret),
-      inicio: c.inicio ? c.inicio.toISOString() : "",
-    });
-    ed = null;
-    cerrarHoja();
-    return;
-  } else if (b.dataset.h === "guardarjug" || b.dataset.h === "guardarsig") {
-    encolar({
-      accion: "jugadores",
-      cruce: c.id,
-      partido: ed.p.id,
-      a: c.a,
-      b: c.b,
-      jugadoresA: ed.jug.a.join(" / "),
-      jugadoresB: ed.jug.b.join(" / "),
-      inicio: c.inicio ? c.inicio.toISOString() : "",
-    });
+    guardarEditor();
     const lista = Torneo.partidosDe(c.rama);
     const n = lista.findIndex((x) => x.id === ed.p.id);
     if (b.dataset.h === "guardarsig" && lista[n + 1]) {
-      editarPartido(lista[n + 1].id);
+      editarPartido(lista[n + 1].id, "jug");
       $("hoja").scrollTop = 0;
     } else {
       ed = null;
