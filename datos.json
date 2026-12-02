@@ -158,7 +158,7 @@
             "Rafael Bustos Palma",
             "Max Nudman",
             "Pablo Rojas",
-            "Alberto Garrido"
+            "José Luis Reyes"
           ]
         },
         {
@@ -361,6 +361,114 @@
         }
       ],
       "damas": []
+    },
+    "Estadio Israelita": {
+      "varones": [
+        {
+          "categoria": "Abierto",
+          "jugadores": [
+            "Max Ventura",
+            "Sebastián Philip",
+            "Nicolás Rosenberg",
+            "Esteban Peña"
+          ]
+        },
+        {
+          "categoria": "35+",
+          "jugadores": [
+            "Konrad Ziller",
+            "Igal Neiman",
+            "Jonathan Steuermann"
+          ]
+        },
+        {
+          "categoria": "45+",
+          "jugadores": [
+            "Efraín Alvo",
+            "Francisco Israel",
+            "Ancelix Peña"
+          ]
+        },
+        {
+          "categoria": "55+",
+          "jugadores": [
+            "Pablo Kazes",
+            "Asher Robbins",
+            "Ricardo Muchnik",
+            "Daniel Nadborny"
+          ]
+        },
+        {
+          "categoria": "65+",
+          "jugadores": [
+            "León Steuermann",
+            "Miguel Scheibel",
+            "Luis Tobar"
+          ]
+        }
+      ]
+    },
+    "Club Providencia": {
+      "varones": [
+        {
+          "categoria": "Abierto",
+          "jugadores": [
+            "Max Becerra",
+            "Nicolás Rebolledo",
+            "Thomas Menzel",
+            "Nicolás Iraira",
+            "Javier Aravena"
+          ]
+        },
+        {
+          "categoria": "35+",
+          "jugadores": [
+            "Danilo Casalino",
+            "Ignacio Escobar",
+            "Leonardo Sangueza",
+            "Joaquín Goñi",
+            "Claudio Hermosilla"
+          ]
+        },
+        {
+          "categoria": "45+",
+          "jugadores": [
+            "Ignacio Barrios",
+            "Gabriel Marchant",
+            "Iván Grau",
+            "Gonzalo Joo",
+            "Marcelo Rojas"
+          ]
+        },
+        {
+          "categoria": "55+",
+          "jugadores": [
+            "Sergio Rodríguez",
+            "Sergio Frey",
+            "Rodolfo Bachler",
+            "Luis Sotomayor",
+            "Julio Contreras"
+          ]
+        },
+        {
+          "categoria": "65+",
+          "jugadores": [
+            "Jorge Mira",
+            "Carlos Julio"
+          ]
+        }
+      ],
+      "damas": [
+        {
+          "categoria": "Abierto",
+          "jugadores": [
+            "Catalina Porré",
+            "Sofía Peralta",
+            "Samantha Álvarez",
+            "Antonia Grau"
+          ]
+        }
+      ]
     }
   },
   "programa": [
