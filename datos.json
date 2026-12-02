@@ -246,6 +246,66 @@
           ]
         }
       ]
+    },
+    "Stadio Italiano": {
+      "varones": [
+        {
+          "categoria": "Abierto",
+          "jugadores": [
+            "Tomás Valencia",
+            "Vicente Raineri",
+            "Nicolas Joseph",
+            "Daniel Perez"
+          ]
+        },
+        {
+          "categoria": "35+",
+          "jugadores": [
+            "Angelo Manns",
+            "Gerardo Sanchez",
+            "Maurice Thenoux"
+          ]
+        },
+        {
+          "categoria": "45+",
+          "jugadores": [
+            "Cristian Manns",
+            "José Luis Villarroel",
+            "Fernando Olguin",
+            "Sebastian Candia",
+            "Felipe Hodgson"
+          ]
+        },
+        {
+          "categoria": "55+",
+          "jugadores": [
+            "Victor Solari",
+            "Reynaldo Cortes",
+            "Felipe Toro",
+            "Andrés Montanari"
+          ]
+        },
+        {
+          "categoria": "65+",
+          "jugadores": [
+            "Juan Luis Orellana",
+            "Eduardo Olivares",
+            "Patricio Cofre"
+          ]
+        }
+      ],
+      "damas": [
+        {
+          "categoria": "Abierto",
+          "jugadores": [
+            "Andrea Alid",
+            "Manne Schafer",
+            "Elisa Zurob",
+            "Angelica Court",
+            "Agustina Gaggero"
+          ]
+        }
+      ]
     }
   },
   "programa": [
