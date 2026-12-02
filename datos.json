@@ -373,6 +373,59 @@
         }
       ]
     },
+    "Estadio Croata": {
+      "varones": [
+        {
+          "categoria": "Abierto",
+          "jugadores": [
+            "Felipe Ortiz",
+            "Sixto Ignacio Cabrera Venegas"
+          ]
+        },
+        {
+          "categoria": "35+",
+          "jugadores": [
+            "Alejandro Munita",
+            "Eric Vucina",
+            "Claudio Collazo"
+          ]
+        },
+        {
+          "categoria": "45+",
+          "jugadores": [
+            "Álvaro Leiva",
+            "José Luis Aris",
+            "Gilles Flamant"
+          ]
+        },
+        {
+          "categoria": "55+",
+          "jugadores": [
+            "Sergio Cosulich",
+            "Nicolai Bakovic",
+            "Gabriel Moreno"
+          ]
+        },
+        {
+          "categoria": "65+",
+          "jugadores": [
+            "Wladimir Marinkovic",
+            "Marcos Rodríguez",
+            "Germán Guzmán"
+          ]
+        }
+      ],
+      "damas": [
+        {
+          "categoria": "Abierto",
+          "jugadores": [
+            "Jacinta Aris",
+            "María Jesús Lira",
+            "Ivania Martinich"
+          ]
+        }
+      ]
+    },
     "Stadio Italiano": {
       "varones": [
         {
