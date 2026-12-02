@@ -662,13 +662,13 @@
         },
         {
           "hora": "17:00",
-          "texto": "Varones · Cuartos: La Reina vs Stadio Italiano",
+          "texto": "Varones · Octavos: Estadio Nacional vs Club Palestino (se juegan los 13 partidos)",
           "lugar": "Canchas 1 (35+), 2 (55+), 3 (Abierto), 4 (45+) y 5 (65+)"
         },
         {
           "hora": "17:00",
-          "texto": "Varones · Octavos: Estadio Nacional vs Club Palestino (se juegan los 13 partidos)",
-          "lugar": "Canchas 7 (Abierto), 8 (35+), 9 (55+), 10 (45+) y 11 (65+)"
+          "texto": "Varones · Cuartos: La Reina vs Stadio Italiano",
+          "lugar": "Canchas 6 (Abierto), 7 (35+), 8 (55+), 10 (45+) y 11 (65+)"
         }
       ]
     },
