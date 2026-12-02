@@ -2,7 +2,7 @@
   "actualizado": "2026-12-01T22:25:00-03:00",
   "mostrarCanchas": false,
   "mostrarLlegada": false,
-  "aviso": "Cambio de horario: Stade Français vs Club de Golf Los Leones pasa al sábado 5 a las 13:30, y La Reina vs Stadio Italiano al viernes 4 a las 17:00. Damas: Stade Français avanza a semifinal por W.O. Damas Estadio Croata vs Estadio Nacional: el singles 1 se adelanta al sábado a las 9:00; el dobles y el singles 2 siguen a las 15:00 y 16:30. El dobles del 65+ parte junto al primer dobles de las otras categorías. Las canchas se informan más adelante.",
+  "aviso": "Cambio de horario: Stade Français vs Club de Golf Los Leones pasa al sábado 5 a las 13:30, y Club de Tenis La Reina vs Stadio Italiano al viernes 4 a las 17:00. Damas: Stade Français avanza a semifinal por W.O. Damas Estadio Croata vs Estadio Nacional: el singles 1 se adelanta al sábado a las 9:00; el dobles y el singles 2 siguen a las 15:00 y 16:30. El dobles del 65+ parte junto al primer dobles de las otras categorías. Las canchas se informan más adelante.",
   "clubes": {
     "varones": [
       "Stade Français",
@@ -11,7 +11,7 @@
       "Estadio Croata",
       "Club Palestino",
       "Club Providencia",
-      "La Reina",
+      "Club de Tenis La Reina",
       "Estadio Nacional",
       "Club de Golf Los Leones"
     ],
@@ -50,7 +50,7 @@
           "BYE",
           "Club Providencia",
           "BYE",
-          "La Reina",
+          "Club de Tenis La Reina",
           "BYE",
           "BYE",
           "Stadio Italiano",
@@ -64,7 +64,7 @@
           "Club de Golf Los Leones",
           "Estadio Croata",
           "Club Providencia",
-          "La Reina",
+          "Club de Tenis La Reina",
           "Stadio Italiano",
           "",
           "Estadio Israelita"
@@ -247,7 +247,7 @@
         }
       ]
     },
-    "La Reina": {
+    "Club de Tenis La Reina": {
       "varones": [
         {
           "categoria": "Abierto",
@@ -297,9 +297,7 @@
             "Julio González"
           ]
         }
-      ]
-    },
-    "Club de Tenis La Reina": {
+      ],
       "damas": [
         {
           "categoria": "Abierto",
@@ -667,7 +665,7 @@
         },
         {
           "hora": "17:00",
-          "texto": "Varones · Cuartos: La Reina vs Stadio Italiano",
+          "texto": "Varones · Cuartos: Club de Tenis La Reina vs Stadio Italiano",
           "lugar": "Canchas 6 (Abierto), 7 (35+), 8 (55+), 10 (45+) y 11 (65+)"
         }
       ]
@@ -724,22 +722,22 @@
       "items": [
         {
           "hora": "11:00",
-          "texto": "Varones · Semifinal: ganador Stade / Los Leones vs ganador Croata / Providencia",
+          "texto": "Varones · Semifinal: ganador Stade Français / Club de Golf Los Leones vs ganador Estadio Croata / Club Providencia",
           "lugar": "Canchas 1 (35+), 2 (55+), 3 (Abierto), 4 (45+) y 6 (65+)"
         },
         {
           "hora": "11:00",
-          "texto": "Damas · Semifinal: ganadora Italiano / Palestino vs Stade Français",
+          "texto": "Damas · Semifinal: ganadora Stadio Italiano / Club Palestino vs Stade Français",
           "lugar": "Cancha 5"
         },
         {
           "hora": "11:00",
-          "texto": "Damas · Semifinal: ganadora Croata / Nacional vs ganadora Providencia / La Reina",
+          "texto": "Damas · Semifinal: ganadora Estadio Croata / Estadio Nacional vs ganadora Club Providencia / Club de Tenis La Reina",
           "lugar": "Cancha 7"
         },
         {
           "hora": "11:00",
-          "texto": "Varones · Semifinal: ganador La Reina / Italiano vs ganador Israelita / Nacional-Palestino",
+          "texto": "Varones · Semifinal: ganador Club de Tenis La Reina / Stadio Italiano vs ganador Estadio Israelita / Estadio Nacional o Club Palestino",
           "lugar": "Canchas 8 (35+), 9 (55+), 10 (Abierto), 11 (45+) y 12 (65+)"
         }
       ]
