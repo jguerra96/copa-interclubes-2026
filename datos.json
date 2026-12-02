@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-01T15:30:00-03:00",
+  "actualizado": "2026-12-01T22:05:00-03:00",
   "mostrarCanchas": false,
   "mostrarLlegada": false,
   "aviso": "Cambio de horario: Stade Français vs Club de Golf Los Leones pasa al sábado 5 a las 13:30, y La Reina vs Stadio Italiano al viernes 4 a las 17:00. Damas: Stade Français avanza a semifinal por W.O. Damas Estadio Croata vs Estadio Nacional: el singles 1 se adelanta al sábado a las 9:00; el dobles y el singles 2 siguen a las 15:00 y 16:30. El dobles del 65+ parte junto al primer dobles de las otras categorías. Las canchas se informan más adelante.",
@@ -306,6 +306,61 @@
           ]
         }
       ]
+    },
+    "Club de Golf Los Leones": {
+      "varones": [
+        {
+          "categoria": "Abierto",
+          "jugadores": [
+            "Claudio Ramello",
+            "Nico Prieto",
+            "Clemente Ramello",
+            "Agustín Délano",
+            "Felipe Fritz",
+            "Memo Gomez"
+          ]
+        },
+        {
+          "categoria": "35+",
+          "jugadores": [
+            "JL Vial",
+            "N Marinovic",
+            "P Arnaboldi",
+            "Keko Figueroa",
+            "Juan Carlos Urra",
+            "Nico Riquelme"
+          ]
+        },
+        {
+          "categoria": "45+",
+          "jugadores": [
+            "Nico Alemparte",
+            "Seba Vial",
+            "Gonzalo Vial",
+            "Carlos Ignacio Cruz",
+            "Tomás Vial S.",
+            "Lucho Camus"
+          ]
+        },
+        {
+          "categoria": "55+",
+          "jugadores": [
+            "Raimundo del Río",
+            "Jens Krarup",
+            "Gonzalo Prieto",
+            "Cristián Mandiola"
+          ]
+        },
+        {
+          "categoria": "65+",
+          "jugadores": [
+            "Eduardo Boizard",
+            "Hermógenes Pérez",
+            "Felipe Larraín"
+          ]
+        }
+      ],
+      "damas": []
     }
   },
   "programa": [
