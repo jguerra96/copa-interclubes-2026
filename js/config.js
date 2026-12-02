@@ -5,7 +5,7 @@
 // muestra "EN VIVO" según el horario. Ver resultados-en-vivo/INSTRUCCIONES.md.
 
 const CONFIG_VIVO = {
-  api: "",
+  api: "https://script.google.com/macros/s/AKfycbyDOwuiOx76m4UEXDfNTpTuBZvmIfUrP-ip0nQq7CxU2xZPcX8EKI-Sm7sN10ktYcni/exec",
 
   // Cada cuánto se actualiza la página (en segundos)
   refrescoPublico: 20,
