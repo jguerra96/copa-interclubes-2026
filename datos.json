@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-01T15:30:00-03:00",
+  "actualizado": "2026-12-01T22:25:00-03:00",
   "mostrarCanchas": false,
   "mostrarLlegada": false,
   "aviso": "Cambio de horario: Stade Français vs Club de Golf Los Leones pasa al sábado 5 a las 13:30, y La Reina vs Stadio Italiano al viernes 4 a las 17:00. Damas: Stade Français avanza a semifinal por W.O. Damas Estadio Croata vs Estadio Nacional: el singles 1 se adelanta al sábado a las 9:00; el dobles y el singles 2 siguen a las 15:00 y 16:30. El dobles del 65+ parte junto al primer dobles de las otras categorías. Las canchas se informan más adelante.",
@@ -482,6 +482,169 @@
             "Elisa Zurob",
             "Angelica Court",
             "Agustina Gaggero"
+          ]
+        }
+      ]
+    },
+    "Club de Golf Los Leones": {
+      "varones": [
+        {
+          "categoria": "Abierto",
+          "jugadores": [
+            "Claudio Ramello",
+            "Nicolas Prieto",
+            "Clemente Ramello",
+            "Agustín Délano",
+            "Felipe Fritz",
+            "Guillermo Gomez"
+          ]
+        },
+        {
+          "categoria": "35+",
+          "jugadores": [
+            "Juan Luis Vial",
+            "Nicolas Marinovic",
+            "Pedro Arnaboldi",
+            "Exequiel Figueroa",
+            "Juan Carlos Urra",
+            "Nicolas Riquelme"
+          ]
+        },
+        {
+          "categoria": "45+",
+          "jugadores": [
+            "Nicolas Alemparte",
+            "Sebastian Vial",
+            "Gonzalo Vial",
+            "Carlos Ignacio Cruz",
+            "Tomás Vial S.",
+            "Luis Camus"
+          ]
+        },
+        {
+          "categoria": "55+",
+          "jugadores": [
+            "Raimundo del Río",
+            "Jens Krarup",
+            "Gonzalo Prieto",
+            "Cristian Mandiola"
+          ]
+        },
+        {
+          "categoria": "65+",
+          "jugadores": [
+            "Eduardo Boizard",
+            "Hermógenes Pérez",
+            "Felipe Larraín"
+          ]
+        }
+      ],
+      "damas": []
+    },
+    "Estadio Israelita": {
+      "varones": [
+        {
+          "categoria": "Abierto",
+          "jugadores": [
+            "Max Ventura",
+            "Sebastián Philip",
+            "Nicolás Rosenberg",
+            "Esteban Peña"
+          ]
+        },
+        {
+          "categoria": "35+",
+          "jugadores": [
+            "Konrad Ziller",
+            "Igal Neiman",
+            "Jonathan Steuermann"
+          ]
+        },
+        {
+          "categoria": "45+",
+          "jugadores": [
+            "Efraín Alvo",
+            "Francisco Israel",
+            "Ancelix Peña"
+          ]
+        },
+        {
+          "categoria": "55+",
+          "jugadores": [
+            "Pablo Kazes",
+            "Asher Robbins",
+            "Ricardo Muchnik",
+            "Daniel Nadborny"
+          ]
+        },
+        {
+          "categoria": "65+",
+          "jugadores": [
+            "León Steuermann",
+            "Miguel Scheibel",
+            "Luis Tobar"
+          ]
+        }
+      ]
+    },
+    "Club Providencia": {
+      "varones": [
+        {
+          "categoria": "Abierto",
+          "jugadores": [
+            "Max Becerra",
+            "Nicolás Rebolledo",
+            "Thomas Menzel",
+            "Nicolás Iraira",
+            "Javier Aravena"
+          ]
+        },
+        {
+          "categoria": "35+",
+          "jugadores": [
+            "Danilo Casalino",
+            "Ignacio Escobar",
+            "Leonardo Sangueza",
+            "Joaquín Goñi",
+            "Claudio Hermosilla"
+          ]
+        },
+        {
+          "categoria": "45+",
+          "jugadores": [
+            "Ignacio Barrios",
+            "Gabriel Marchant",
+            "Iván Grau",
+            "Gonzalo Joo",
+            "Marcelo Rojas"
+          ]
+        },
+        {
+          "categoria": "55+",
+          "jugadores": [
+            "Sergio Rodríguez",
+            "Sergio Frey",
+            "Rodolfo Bachler",
+            "Luis Sotomayor",
+            "Julio Contreras"
+          ]
+        },
+        {
+          "categoria": "65+",
+          "jugadores": [
+            "Jorge Mira",
+            "Carlos Julio"
+          ]
+        }
+      ],
+      "damas": [
+        {
+          "categoria": "Abierto",
+          "jugadores": [
+            "Catalina Porré",
+            "Sofía Peralta",
+            "Samantha Álvarez",
+            "Antonia Grau"
           ]
         }
       ]
