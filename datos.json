@@ -306,6 +306,52 @@
           ]
         }
       ]
+    },
+    "Estadio Israelita": {
+      "varones": [
+        {
+          "categoria": "Abierto",
+          "jugadores": [
+            "Max Ventura",
+            "Sebastián Philip",
+            "Nicolás Rosenberg",
+            "Esteban Peña"
+          ]
+        },
+        {
+          "categoria": "35+",
+          "jugadores": [
+            "Konrad Ziller",
+            "Igal Neiman",
+            "Jonathan Steuermann"
+          ]
+        },
+        {
+          "categoria": "45+",
+          "jugadores": [
+            "Efraín Alvo",
+            "Francisco Israel",
+            "Ancelix Peña"
+          ]
+        },
+        {
+          "categoria": "55+",
+          "jugadores": [
+            "Pablo Kazes",
+            "Asher Robbins",
+            "Ricardo Muchnik",
+            "Daniel Nadborny"
+          ]
+        },
+        {
+          "categoria": "65+",
+          "jugadores": [
+            "León Steuermann",
+            "Miguel Scheibel",
+            "Luis Tobar"
+          ]
+        }
+      ]
     }
   },
   "programa": [
