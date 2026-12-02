@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-01T22:05:00-03:00",
+  "actualizado": "2026-12-01T22:25:00-03:00",
   "mostrarCanchas": false,
   "mostrarLlegada": false,
   "aviso": "Cambio de horario: Stade Français vs Club de Golf Los Leones pasa al sábado 5 a las 13:30, y La Reina vs Stadio Italiano al viernes 4 a las 17:00. Damas: Stade Français avanza a semifinal por W.O. Damas Estadio Croata vs Estadio Nacional: el singles 1 se adelanta al sábado a las 9:00; el dobles y el singles 2 siguen a las 15:00 y 16:30. El dobles del 65+ parte junto al primer dobles de las otras categorías. Las canchas se informan más adelante.",
@@ -313,33 +313,33 @@
           "categoria": "Abierto",
           "jugadores": [
             "Claudio Ramello",
-            "Nico Prieto",
+            "Nicolas Prieto",
             "Clemente Ramello",
             "Agustín Délano",
             "Felipe Fritz",
-            "Memo Gomez"
+            "Guillermo Gomez"
           ]
         },
         {
           "categoria": "35+",
           "jugadores": [
-            "JL Vial",
-            "N Marinovic",
-            "P Arnaboldi",
-            "Keko Figueroa",
+            "Juan Luis Vial",
+            "Nicolas Marinovic",
+            "Pedro Arnaboldi",
+            "Exequiel Figueroa",
             "Juan Carlos Urra",
-            "Nico Riquelme"
+            "Nicolas Riquelme"
           ]
         },
         {
           "categoria": "45+",
           "jugadores": [
-            "Nico Alemparte",
-            "Seba Vial",
+            "Nicolas Alemparte",
+            "Sebastian Vial",
             "Gonzalo Vial",
             "Carlos Ignacio Cruz",
             "Tomás Vial S.",
-            "Lucho Camus"
+            "Luis Camus"
           ]
         },
         {
@@ -348,7 +348,7 @@
             "Raimundo del Río",
             "Jens Krarup",
             "Gonzalo Prieto",
-            "Cristián Mandiola"
+            "Cristian Mandiola"
           ]
         },
         {
