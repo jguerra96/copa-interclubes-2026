@@ -452,25 +452,15 @@ function jugadoresHtml(lado) {
   const club = lado === "a" ? ed.c.a : ed.c.b;
   const elegidos = ed.jug[lado];
   const nomina = Torneo.nomina(datos, club, ed.c.rama, ed.p.cat);
-  const chip = (n, cat) =>
-    `<button class="jug${elegidos.includes(n) ? " on" : ""}" data-jug="${lado}" data-nom="${escapar(n)}">${escapar(n)}${cat ? `<small>${escapar(cat)}</small>` : ""}</button>`;
-  const propios = nomina.filter((x) => x.propio);
-  const mayores = nomina.filter((x) => !x.propio);
-  const conocidos = new Set(nomina.map((x) => x.nombre));
-  // Mayores que ya están elegidos se muestran siempre arriba
-  const mayoresElegidos = mayores.filter((x) => elegidos.includes(x.nombre));
-  const escritos = elegidos.filter((n) => !conocidos.has(n));
-  let chips = [...propios.map((x) => chip(x.nombre)), ...mayoresElegidos.map((x) => chip(x.nombre, x.cat)), ...escritos.map((n) => chip(n))].join("");
-  const resto = mayores.filter((x) => !elegidos.includes(x.nombre));
-  if (resto.length) {
-    chips += ed.mas[lado]
-      ? resto.map((x) => chip(x.nombre, x.cat)).join("")
-      : `<button class="jug mas" data-mas="${lado}">Categorías mayores (${resto.length})</button>`;
-  }
-  const otro = ed.otro === lado
+  const escritos = elegidos.filter((n) => !nomina.includes(n));
+  const chips = [...nomina, ...escritos]
+    .map((n) => `<button class="jug${elegidos.includes(n) ? " on" : ""}" data-jug="${lado}" data-nom="${escapar(n)}">${escapar(n)}</button>`)
+    .join("");
+  // Con nómina cargada solo se eligen inscritos; sin nómina se escribe el nombre
+  const otro = nomina.length ? "" : ed.otro === lado
     ? `<div class="otro"><input id="otroNombre" type="text" placeholder="Nombre y apellido" maxlength="50" autocomplete="off">
         <button class="btn" data-otro-ok="${lado}">Agregar</button></div>`
-    : `<button class="jug mas" data-otro="${lado}">+ Otro</button>`;
+    : `<button class="jug mas" data-otro="${lado}">+ Escribir nombre</button>`;
   const falta = nomina.length ? "" : '<small class="sin-nom">Sin nómina cargada: escribe el nombre.</small>';
   return `
     <div class="jlado">

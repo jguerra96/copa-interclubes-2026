@@ -23,7 +23,7 @@ Los resultados se guardan en una planilla de Google tuya. Si algo falla, se pued
 - Link: https://jguerra96.github.io/copa-interclubes-2026/arbitros.html
 - Escriben su nombre y su PIN una sola vez; el celular lo recuerda.
 - Cada partido tiene dos pestañas: **Jugadores** y **Resultado**. Se abre en Jugadores mientras falten nombres.
-- **Jugadores:** se toca el nombre de cada uno. Aparecen primero los inscritos del club en la categoría del partido; con **Categorías mayores** se ven los que pueden bajar (un 45+ puede jugar en 35+ y Abierto). **+ Otro** sirve para alguien que no está en la nómina, siempre con nombre y apellido. **Siguiente** guarda y pasa al partido siguiente, para cargar la llave completa de una vez.
+- **Jugadores:** se toca el nombre de cada uno. Solo aparecen los inscritos del club en la **categoría exacta** del partido: quien está inscrito en una categoría no puede jugar en otra, aunque sea menor. Si el club todavía no tiene nómina cargada en esa categoría, aparece **+ Escribir nombre** (nombre y apellido). **Siguiente** guarda y pasa al partido siguiente, para cargar la llave completa de una vez.
 - **Resultado:** **En juego** o las casillas de los sets (el ganador se marca solo) y **Guardar**.
 - Jugadores y resultado se guardan por separado, así que un árbitro y el director pueden cargar el mismo partido sin pisarse.
 - **Los nombres se publican solos** X minutos antes de la llave (Config!B2). Antes de esa hora la página pública no los recibe, ni siquiera escondidos. Si un partido empieza antes, se muestran al marcarlo En juego.
