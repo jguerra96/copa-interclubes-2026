@@ -711,6 +711,13 @@
           "hora": "15:00",
           "texto": "Damas · 1ª ronda: Estadio Croata vs Estadio Nacional (dobles 15:00 y singles 2 16:30)",
           "lugar": "Cancha 5"
+        },
+        {
+          "hora": "17:00",
+          "texto": "Inauguración de la Copa, para jugadores y capitanes (hasta las 23:00). Cada persona confirma su asistencia por separado",
+          "lugar": "Club Stade Français",
+          "link": "https://forms.gle/3Qzf3HrVrV3LP6My7",
+          "linkTexto": "Confirmar asistencia"
         }
       ]
     },

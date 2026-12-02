@@ -263,6 +263,12 @@ function filaEnVivo(dia, item, enVivo) {
   });
 }
 
+// Enlace opcional de una fila (por ejemplo, el formulario de la inauguración)
+function enlaceFila(item) {
+  if (!item.link || !/^https:\/\//.test(item.link)) return "";
+  return `<a class="enlace" href="${escapar(item.link)}" target="_blank" rel="noopener">${escapar(item.linkTexto || "Abrir")}</a>`;
+}
+
 function mostrarPrograma() {
   const enVivo = crucesEnVivo();
   $("dias").innerHTML = (datos.programa || [])
@@ -274,7 +280,7 @@ function mostrarPrograma() {
           return `
           <div class="fila${vivoAhora ? " envivo" : ""}">
             <div class="h">${escapar(item.hora)}${vivoAhora ? SENAL_VIVO : ""}</div>
-            <div class="t">${escapar(item.texto)}${lugar ? `<span class="l">${escapar(lugar)}</span>` : ""}</div>
+            <div class="t">${escapar(item.texto)}${lugar ? `<span class="l">${escapar(lugar)}</span>` : ""}${enlaceFila(item)}</div>
           </div>`;
         })
         .join("");
