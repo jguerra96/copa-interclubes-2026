@@ -658,6 +658,20 @@ h2 small {
   font-size: 14px;
 }
 
+.fila .enlace {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--oro);
+  color: var(--noche);
+  font-family: var(--cond);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: .04em;
+  text-decoration: none;
+}
+
 .bloques {
   margin-top: 14px;
   font-size: 14px;
