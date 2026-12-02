@@ -247,6 +247,185 @@
         }
       ]
     },
+    "La Reina": {
+      "varones": [
+        {
+          "categoria": "Abierto",
+          "jugadores": [
+            "Sebastián Salinas",
+            "Óscar Lillo",
+            "Marco Miranda",
+            "Ayllan Hormazábal",
+            "Vicente Miranda"
+          ]
+        },
+        {
+          "categoria": "35+",
+          "jugadores": [
+            "Moisés Hernández",
+            "Daniel Retamal",
+            "Marcelo Cid",
+            "Joaquín Reyes",
+            "Cristian Mellado"
+          ]
+        },
+        {
+          "categoria": "45+",
+          "jugadores": [
+            "Nicolás Flores",
+            "Rodrigo Abrigo",
+            "Manuel Infante",
+            "Felipe Oyarce",
+            "Pablo Iturrieta"
+          ]
+        },
+        {
+          "categoria": "55+",
+          "jugadores": [
+            "Claudio Miranda",
+            "Rodrigo Valdebenito",
+            "Guillermo del Río",
+            "Jaime Salgado",
+            "Marcelo Orellana"
+          ]
+        },
+        {
+          "categoria": "65+",
+          "jugadores": [
+            "Sergio Zapata",
+            "Pedro Vargas",
+            "Julio González"
+          ]
+        }
+      ]
+    },
+    "Club de Tenis La Reina": {
+      "damas": [
+        {
+          "categoria": "Abierto",
+          "jugadores": [
+            "Hassiba Muñoz",
+            "Stacy Chilet",
+            "Paz Requena",
+            "Mariana Araya"
+          ]
+        }
+      ]
+    },
+    "Club Palestino": {
+      "varones": [
+        {
+          "categoria": "Abierto",
+          "jugadores": [
+            "Diego Herrera",
+            "Vicente Merino",
+            "Alan Sansón",
+            "Daniel Ortiz",
+            "Álvaro Nazal"
+          ]
+        },
+        {
+          "categoria": "35+",
+          "jugadores": [
+            "Ricardo Urzúa",
+            "Cristóbal Rabba",
+            "Cristian Alamos"
+          ]
+        },
+        {
+          "categoria": "45+",
+          "jugadores": [
+            "Ronald Volpi",
+            "Cristian Abumohor",
+            "Héctor Silva",
+            "Nicolás Loosli",
+            "Juan Luis Sapunar"
+          ]
+        },
+        {
+          "categoria": "55+",
+          "jugadores": [
+            "Matías Valdivieso",
+            "Carlos Jara",
+            "Salvador Gámez",
+            "Leo Galán"
+          ]
+        },
+        {
+          "categoria": "65+",
+          "jugadores": [
+            "Antonio Yunis",
+            "Sergio Espinosa",
+            "Miguel Ángel Zerené"
+          ]
+        }
+      ],
+      "damas": [
+        {
+          "categoria": "Abierto",
+          "jugadores": [
+            "Amelie Vollier",
+            "Piera Constanzo",
+            "Valentina Azar",
+            "Mariana Achelat",
+            "Constanza Elías"
+          ]
+        }
+      ]
+    },
+    "Estadio Croata": {
+      "varones": [
+        {
+          "categoria": "Abierto",
+          "jugadores": [
+            "Felipe Ortiz",
+            "Sixto Ignacio Cabrera Venegas"
+          ]
+        },
+        {
+          "categoria": "35+",
+          "jugadores": [
+            "Alejandro Munita",
+            "Eric Vucina",
+            "Claudio Collazo"
+          ]
+        },
+        {
+          "categoria": "45+",
+          "jugadores": [
+            "Álvaro Leiva",
+            "José Luis Aris",
+            "Gilles Flamant"
+          ]
+        },
+        {
+          "categoria": "55+",
+          "jugadores": [
+            "Sergio Cosulich",
+            "Nicolai Bakovic",
+            "Gabriel Moreno"
+          ]
+        },
+        {
+          "categoria": "65+",
+          "jugadores": [
+            "Wladimir Marinkovic",
+            "Marcos Rodríguez",
+            "Germán Guzmán"
+          ]
+        }
+      ],
+      "damas": [
+        {
+          "categoria": "Abierto",
+          "jugadores": [
+            "Jacinta Aris",
+            "María Jesús Lira",
+            "Ivania Martinich"
+          ]
+        }
+      ]
+    },
     "Stadio Italiano": {
       "varones": [
         {
