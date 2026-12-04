@@ -399,7 +399,16 @@ function guardarEditor() {
   const ahora = firma();
   const base = { cruce: c.id, partido: ed.p.id, a: c.a, b: c.b, inicio: c.inicio ? c.inicio.toISOString() : "" };
   if (ahora.jug !== ed.original.jug) {
-    encolar({ ...base, accion: "jugadores", jugadoresA: ed.jug.a.join(" / "), jugadoresB: ed.jug.b.join(" / ") });
+    // Jugadores escritos a mano (no están en la nómina de su club y categoría)
+    const fuera = (lado) => {
+      const club = lado === "a" ? c.a : c.b;
+      const nomina = Torneo.nomina(datos, club, c.rama, ed.p.cat);
+      return ed.jug[lado].filter((n) => !nomina.includes(n)).join(" / ");
+    };
+    encolar({
+      ...base, accion: "jugadores", jugadoresA: ed.jug.a.join(" / "), jugadoresB: ed.jug.b.join(" / "),
+      rama: c.rama, categoria: ed.p.cat, agregadosA: fuera("a"), agregadosB: fuera("b"),
+    });
   }
   if (ahora.res !== ed.original.res) {
     encolar({
@@ -456,12 +465,15 @@ function jugadoresHtml(lado) {
   const chips = [...nomina, ...escritos]
     .map((n) => `<button class="jug${elegidos.includes(n) ? " on" : ""}" data-jug="${lado}" data-nom="${escapar(n)}">${escapar(n)}</button>`)
     .join("");
-  // Con nómina cargada solo se eligen inscritos; sin nómina se escribe el nombre
-  const otro = nomina.length ? "" : ed.otro === lado
+  // Se eligen los inscritos; si alguien no está en la lista, el árbitro escribe su nombre
+  // (queda en el Registro como "Jugador agregado por árbitro" para revisarlo después)
+  const otro = ed.otro === lado
     ? `<div class="otro"><input id="otroNombre" type="text" placeholder="Nombre y apellido" maxlength="50" autocomplete="off">
         <button class="btn" data-otro-ok="${lado}">Agregar</button></div>`
-    : `<button class="jug mas" data-otro="${lado}">+ Escribir nombre</button>`;
-  const falta = nomina.length ? "" : '<small class="sin-nom">Sin nómina cargada: escribe el nombre.</small>';
+    : `<button class="jug mas" data-otro="${lado}">+ ${nomina.length ? "No está en la lista" : "Escribir nombre"}</button>`;
+  const falta = nomina.length
+    ? (escritos.length ? '<small class="sin-nom">Agregado fuera de la lista: queda registrado para revisión.</small>' : "")
+    : '<small class="sin-nom">Sin nómina cargada: escribe el nombre.</small>';
   return `
     <div class="jlado">
       <div class="jt"><b>${escapar(corto(club))}</b><span>${elegidos.length}/${cupo()}</span></div>

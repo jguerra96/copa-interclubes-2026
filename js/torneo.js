@@ -34,11 +34,12 @@ const Torneo = (() => {
   function regla(rama, ronda) {
     const total = rama === "damas" ? 3 : 13;
     const meta = rama === "damas" ? 2 : 7;
-    const todos = ronda === 0;
+    // Varones: octavos y cuartos (primer cruce de cada club) se juegan completos.
+    const todos = rama === "varones" ? ronda <= 1 : ronda === 0;
     let texto;
     if (rama === "varones") {
       texto = todos
-        ? "Octavos: se juegan los 13 partidos. Gana el primero en llegar a 7."
+        ? `${ronda === 0 ? "Octavos" : "Cuartos"}: primer cruce de cada club, se juegan los 13 partidos. Gana el primero en llegar a 7.`
         : "Gana el primero en llegar a 7. Ahí termina la serie, salvo que ambos capitanes acuerden jugar todos.";
     } else {
       texto = todos

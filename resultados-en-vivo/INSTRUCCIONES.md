@@ -29,7 +29,7 @@ Los resultados se guardan en una planilla de Google tuya. Si algo falla, se pued
 - **Los nombres se publican solos** X minutos antes de la llave (Config!B2). Antes de esa hora la página pública no los recibe, ni siquiera escondidos. Si un partido empieza antes, se muestran al marcarlo En juego.
 - En la página pública: "Próximo · 16:30 · Campos vs Pérez" (desde la hora de publicación), "EN VIVO · Campos vs Pérez" y, al terminar, el ganador destacado.
 - Si no hay señal, el resultado queda guardado en el celular y se envía solo cuando vuelve.
-- Al llegar a 7 puntos (desde cuartos) la página ofrece **Cerrar serie** o **Capitanes acordaron seguir**. En octavos y en la primera ronda de damas se juegan todos los partidos.
+- Al llegar a 7 puntos (desde semifinales) la página ofrece **Cerrar serie** o **Capitanes acordaron seguir**. En octavos y cuartos (primer cruce de cada club) y en la primera ronda de damas se juegan todos los partidos.
 - **Cerrar la serie a mano** sirve para W.O. u otros casos: se elige quién avanza.
 
 Para probar sin la planilla: https://jguerra96.github.io/copa-interclubes-2026/arbitros.html?demo (PIN 2026 árbitros, 2027 director). Lo que se carga ahí queda solo en ese celular; la página pública con `?demo` en el mismo celular lo muestra.

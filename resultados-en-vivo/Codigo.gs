@@ -97,6 +97,13 @@ function doPost(e) {
         antes[5] || "", antes[6] || "", ahora, por, texto(d.jugadoresA), texto(d.jugadoresB), texto(d.inicio),
       ]);
       registrar(ahora, por, "Jugadores " + d.partido, d.cruce, [d.jugadoresA, d.jugadoresB].join(" vs "));
+      // Jugadores que no estaban en la nómina: quedan marcados para revisarlos contra las bases
+      [[d.a, d.agregadosA], [d.b, d.agregadosB]].forEach(([club, agregados]) => {
+        if (texto(agregados)) {
+          registrar(ahora, por, "Jugador agregado por árbitro", d.cruce,
+            [texto(club), texto(d.rama), texto(d.categoria), d.partido, texto(agregados)].filter(String).join(" · "));
+        }
+      });
     } else if (d.accion === "serie") {
       if (!d.cruce) return json({ ok: false, error: "Falta el cruce" });
       guardarFila("Series", [d.cruce], [

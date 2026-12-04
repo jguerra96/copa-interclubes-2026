@@ -1,8 +1,8 @@
 {
-  "actualizado": "2026-12-02T09:10:00-03:00",
-  "mostrarCanchas": false,
-  "mostrarLlegada": false,
-  "aviso": "Cambio de horario: Stade Français vs Club de Golf Los Leones pasa al sábado 5 a las 13:30, y Club de Tenis La Reina vs Stadio Italiano al viernes 4 a las 17:00. Damas: Stade Français avanza a semifinal por W.O. Damas Estadio Croata vs Estadio Nacional: el singles 1 se adelanta al sábado a las 9:00; el dobles y el singles 2 siguen a las 15:00 y 16:30. El dobles del 65+ parte junto al primer dobles de las otras categorías. Las canchas se informan más adelante.",
+  "actualizado": "2026-12-04T15:55:00-03:00",
+  "mostrarCanchas": true,
+  "mostrarLlegada": true,
+  "aviso": "Cambio de horario: Stade Français vs Club de Golf Los Leones pasa al sábado 5 a las 13:30, y Club de Tenis La Reina vs Stadio Italiano al viernes 4 a las 17:00. Damas: Stade Français avanza a semifinal por W.O. Damas Estadio Croata vs Estadio Nacional: el singles 1 se adelanta al sábado a las 9:00; el dobles y el singles 2 siguen a las 15:00 y 16:30. El dobles del 65+ parte junto al primer dobles de las otras categorías.",
   "clubes": {
     "varones": [
       "Stade Français",
@@ -650,7 +650,7 @@
   "programa": [
     {
       "dia": "Viernes 4 dic",
-      "nota": "Desde las 17:00. Singles 1, dobles y singles 2 a las 17:00, 18:30 y 20:00, en la misma cancha. El 65+ juega su dobles a las 18:30, junto al primer dobles.",
+      "nota": "Desde las 17:00. Singles 1, dobles y singles 2 a las 17:00, 18:30 y 20:00, en la misma cancha. El 65+ juega su dobles a las 18:30, junto al primer dobles. Es el primer cruce de cada club: se juegan los 13 partidos.",
       "items": [
         {
           "hora": "Antes de jugar",
@@ -671,7 +671,7 @@
     },
     {
       "dia": "Sábado 5 dic",
-      "nota": "Dos tandas: 9:00 (9:00, 10:30 y 12:00) y 13:30 (13:30, 15:00 y 16:30). El 65+ juega su dobles junto al primer dobles de su tanda (10:30 o 15:00). Termina cerca de las 18:00.",
+      "nota": "Dos tandas: 9:00 (9:00, 10:30 y 12:00) y 13:30 (13:30, 15:00 y 16:30). El 65+ juega su dobles junto al primer dobles de su tanda (10:30 o 15:00). Termina cerca de las 18:00. Los cuartos varones son el primer cruce de cada club: se juegan los 13 partidos.",
       "items": [
         {
           "hora": "Antes de jugar",
