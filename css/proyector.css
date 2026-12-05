@@ -1,0 +1,386 @@
+/* Copa Interclubes 2026 · cuadros para proyectar (1920 × 1080)
+   Mismos colores y tipografías que la página pública */
+
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap");
+
+:root {
+  --noche: #0A1230;
+  --noche2: #141d4f;
+  --noche3: #1c2763;
+  --oro: #FFB81C;
+  --rojo: #E5322B;
+  --azul: #2032B8;
+  --tenue: #a9b0d6;
+  --linea: rgba(255,255,255,.22);
+  --disp: Anton, Impact, "Arial Narrow", sans-serif;
+  --cond: "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  --body: Barlow, "Segoe UI", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #050a1e;
+  color: #fff;
+  font-family: var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+body.quieto { cursor: none; }
+
+.escena {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1920px;
+  height: 1080px;
+  transform-origin: center center;
+  background:
+    radial-gradient(1200px 600px at 15% -10%, rgba(32,50,184,.45), transparent 60%),
+    radial-gradient(900px 500px at 100% 110%, rgba(229,50,43,.18), transparent 60%),
+    var(--noche);
+  display: flex;
+  flex-direction: column;
+  padding: 28px 48px 22px;
+}
+
+/* ---------- Cabecera ---------- */
+
+.cabeza {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding-bottom: 18px;
+  border-bottom: 3px solid var(--oro);
+}
+
+.cabeza img { width: 70px; height: auto; }
+
+.titulo { flex: 1; }
+
+.eyebrow {
+  font-family: var(--cond);
+  font-weight: 600;
+  font-size: 24px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--tenue);
+}
+
+.eyebrow b { color: #fff; }
+
+h1 {
+  margin: 0;
+  font-family: var(--disp);
+  font-weight: 400;
+  font-size: 64px;
+  line-height: 1;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+
+h1 .g { color: var(--oro); }
+h1 .o { color: var(--rojo); }
+
+.estado { text-align: right; }
+
+.reloj {
+  font-family: var(--disp);
+  font-size: 60px;
+  line-height: 1;
+}
+
+.act {
+  margin-top: 6px;
+  font-family: var(--cond);
+  font-weight: 600;
+  font-size: 22px;
+  letter-spacing: .06em;
+  color: var(--tenue);
+}
+
+/* ---------- Paneles ---------- */
+
+.paneles {
+  flex: 1;
+  display: flex;
+  gap: 40px;
+  padding-top: 18px;
+  min-height: 0;
+}
+
+.panel {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  transition: opacity .6s;
+}
+
+.panel.oculto { display: none; }
+
+.panel h2 {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  font-family: var(--disp);
+  font-weight: 400;
+  font-size: 46px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.panel h2 small {
+  font-family: var(--cond);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  color: var(--tenue);
+}
+
+.rondas {
+  display: grid;
+  margin: 8px 0 4px;
+  font-family: var(--cond);
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--oro);
+}
+
+.llaves {
+  position: relative;
+  flex: 1;
+}
+
+.llaves svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.llaves path {
+  fill: none;
+  stroke: var(--linea);
+  stroke-width: 3;
+}
+
+.llaves path.ok { stroke: var(--oro); }
+
+/* ---------- Cruce ---------- */
+
+.cruce {
+  position: absolute;
+  transform: translateY(-50%);
+  border-radius: 10px;
+  background: var(--noche2);
+  border: 2px solid rgba(255,255,255,.12);
+  box-shadow: 0 8px 22px rgba(0,0,0,.35);
+  overflow: visible;
+}
+
+.cruce .meta {
+  position: absolute;
+  left: 2px;
+  bottom: 100%;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  font-family: var(--cond);
+  font-weight: 600;
+  font-size: 19px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--tenue);
+}
+
+.eq {
+  display: flex;
+  align-items: center;
+  height: 50px;
+  padding: 0 0 0 16px;
+  font-family: var(--cond);
+  font-weight: 700;
+  font-size: 31px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.eq + .eq { border-top: 1px solid rgba(255,255,255,.1); }
+
+.eq .s {
+  flex: none;
+  width: 30px;
+  font-size: 20px;
+  color: var(--oro);
+}
+
+.eq .n {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.eq .p {
+  flex: none;
+  min-width: 62px;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 0 10px;
+  font-family: var(--disp);
+  font-weight: 400;
+  font-size: 34px;
+  background: rgba(255,255,255,.06);
+}
+
+.eq:first-child .p { border-top-right-radius: 8px; }
+.eq:last-child .p { border-bottom-right-radius: 8px; }
+
+.eq.gana .n { color: var(--oro); }
+.eq.gana .p { background: var(--oro); color: var(--noche); }
+.eq.pierde { opacity: .45; }
+.eq.vacio .n { color: rgba(255,255,255,.35); font-weight: 600; font-style: italic; }
+
+.cruce.pendiente { background: rgba(255,255,255,.04); border-style: dashed; box-shadow: none; }
+
+.cruce.envivo {
+  border-color: var(--rojo);
+  box-shadow: 0 0 0 4px rgba(229,50,43,.25), 0 10px 26px rgba(0,0,0,.4);
+  animation: brillo 2.4s ease-in-out infinite;
+}
+
+@keyframes brillo {
+  50% { box-shadow: 0 0 0 9px rgba(229,50,43,.12), 0 10px 26px rgba(0,0,0,.4); }
+}
+
+.vivo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 10px 1px;
+  border-radius: 4px;
+  background: var(--rojo);
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.vivo i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  animation: late 1.2s ease-in-out infinite;
+}
+
+@keyframes late { 50% { opacity: .2; } }
+
+/* Campeón */
+
+.campeon {
+  position: absolute;
+  transform: translateY(-50%);
+  text-align: center;
+  padding: 14px 12px 16px;
+  border-radius: 12px;
+  border: 2px dashed rgba(255,184,28,.45);
+  background: rgba(255,184,28,.06);
+}
+
+.campeon .t {
+  font-family: var(--cond);
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: .2em;
+  color: var(--oro);
+}
+
+.campeon .n {
+  margin-top: 6px;
+  font-family: var(--disp);
+  font-size: 36px;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.campeon.listo { border-style: solid; background: var(--oro); color: var(--noche); }
+.campeon.listo .t { color: var(--noche); }
+.campeon:not(.listo) .n { color: rgba(255,255,255,.35); font-size: 28px; }
+
+/* Nota del octavo de final de varones */
+
+.previa {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--cond);
+  font-weight: 600;
+  font-size: 22px;
+  color: var(--tenue);
+}
+
+.previa b { color: #fff; font-weight: 700; }
+.previa .m { font-family: var(--disp); font-size: 24px; color: var(--oro); font-weight: 400; }
+
+/* ---------- Pie ---------- */
+
+.pie {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255,255,255,.14);
+  font-family: var(--cond);
+  font-weight: 600;
+  font-size: 23px;
+  letter-spacing: .05em;
+  color: var(--tenue);
+}
+
+.pie b { color: #fff; }
+.pie .g { color: var(--oro); }
+
+/* Ayuda que se esconde sola */
+
+.ayuda {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: rgba(0,0,0,.75);
+  font-size: 15px;
+  color: #ddd;
+  transition: opacity .5s;
+  pointer-events: none;
+}
+
+body.quieto .ayuda, body.completa .ayuda { opacity: 0; }
+
+/* Una sola rama: el cuadro se agranda (ver proyector.js) */
+.zoom {
+  position: absolute;
+  top: 0;
+  transform-origin: top left;
+}
+
+.eq.gana .p:empty { background: rgba(255,255,255,.06); }
+.pie > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pie > span:last-child { flex: none; }
