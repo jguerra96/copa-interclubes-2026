@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cuadros en vivo · Copa Interclubes 2026</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0A1230">
+  <link rel="icon" type="image/png" href="img/escudo.png">
+  <link rel="stylesheet" href="css/proyector.css">
+</head>
+<body>
+
+<!-- Pantalla fija de 1920 × 1080 que se escala al tamaño de la ventana -->
+<div class="escena" id="escena">
+  <header class="cabeza">
+    <img src="img/escudo.png" alt="" width="70" height="100">
+    <div class="titulo">
+      <div class="eyebrow">Club <b>Stade Français</b> · 4 al 7 de diciembre</div>
+      <h1>Copa <span class="g">Interclubes</span> <span class="o">2026</span></h1>
+    </div>
+    <div class="estado">
+      <div class="reloj" id="reloj"></div>
+      <div class="act" id="act">Cargando resultados…</div>
+    </div>
+  </header>
+
+  <main class="paneles" id="paneles"></main>
+
+  <footer class="pie" id="pie"></footer>
+</div>
+
+<div class="ayuda" id="ayuda">Clic o tecla <b>F</b>: pantalla completa · <b>1</b> ambos · <b>2</b> varones · <b>3</b> damas · <b>4</b> alternar</div>
+
+<script src="js/config.js"></script>
+<script src="js/torneo.js"></script>
+<script src="js/proyector.js"></script>
+</body>
+</html>
