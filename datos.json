@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-04T15:55:00-03:00",
+  "actualizado": "2026-12-05T17:10:00-03:00",
   "mostrarCanchas": true,
   "mostrarLlegada": true,
   "aviso": "Cambio de horario: Stade Français vs Club de Golf Los Leones pasa al sábado 5 a las 13:30, y Club de Tenis La Reina vs Stadio Italiano al viernes 4 a las 17:00. Damas: Stade Français avanza a semifinal por W.O. Damas Estadio Croata vs Estadio Nacional: el singles 1 se adelanta al sábado a las 9:00; el dobles y el singles 2 siguen a las 15:00 y 16:30. El dobles del 65+ parte junto al primer dobles de las otras categorías.",
@@ -728,12 +728,12 @@
       "items": [
         {
           "hora": "11:00",
-          "texto": "Varones · Semifinal: ganador Stade Français / Club de Golf Los Leones vs ganador Estadio Croata / Club Providencia",
+          "texto": "Varones · Semifinal: ganador Stade Français / Club de Golf Los Leones vs Club Providencia",
           "lugar": "Canchas 1 (35+), 2 (55+), 3 (Abierto), 4 (45+) y 6 (65+)"
         },
         {
           "hora": "11:00",
-          "texto": "Damas · Semifinal: ganadora Stadio Italiano / Club Palestino vs Stade Français",
+          "texto": "Damas · Semifinal: Stadio Italiano vs Stade Français",
           "lugar": "Cancha 5"
         },
         {
@@ -743,7 +743,7 @@
         },
         {
           "hora": "11:00",
-          "texto": "Varones · Semifinal: ganador Club de Tenis La Reina / Stadio Italiano vs ganador Estadio Israelita / Estadio Nacional o Club Palestino",
+          "texto": "Varones · Semifinal: Stadio Italiano vs Club Palestino",
           "lugar": "Canchas 8 (35+), 9 (55+), 10 (Abierto), 11 (45+) y 12 (65+)"
         }
       ]
